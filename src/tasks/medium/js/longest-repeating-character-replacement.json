@@ -1,0 +1,29 @@
+{
+  "id": "medium-js-longest-repeating-character-replacement",
+  "title": "Longest Repeating Character Replacement",
+  "category": "medium",
+  "language": "js",
+  "pattern": "sliding-window",
+  "statement": "Дана строка `s` из заглавных латинских букв и число `k`.\nМожно заменить не более `k` любых символов строки на любые другие буквы.\nВерни длину самой длинной подстроки, состоящей из одного и того же символа после таких замен.",
+  "examples": [
+    {
+      "input": "s = \"ABAB\", k = 2",
+      "output": "4",
+      "explanation": "заменить обе B на A (или наоборот)"
+    },
+    {
+      "input": "s = \"AABABBA\", k = 1",
+      "output": "4",
+      "explanation": "заменить одну B в середине на A → \"AABAABA\", подстрока \"AABA\" длины 4... либо \"ABBB\""
+    }
+  ],
+  "constraints": ["1 <= s.length <= 10^5", "0 <= k <= s.length"],
+  "starterCode": "function characterReplacement(s, k) {\n  // напиши решение\n}\n\nconsole.log(characterReplacement('AABABBA', 1));\n",
+  "rubric": {
+    "mustHave": ["скользящее окно с растущим правым и условным сдвигом левого", "условие валидности окна: (длина окна - maxFreq) <= k", "хранит частоты символов в окне"],
+    "failIf": ["перебирает все подстроки O(n^2) без sliding window", "уменьшает окно вместо корректного сдвига left при нарушении условия"],
+    "edgeCases": ["k = 0", "k >= s.length", "строка из одного символа", "все символы разные"]
+  },
+  "teacherFocus": ["условие валидности окна через maxFreq в окне", "left можно не откатывать назад — окно только растёт по максимуму", "частотный массив на 26 букв вместо Map"],
+  "consoleEnabled": true
+}

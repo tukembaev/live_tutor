@@ -1,0 +1,27 @@
+{
+  "id": "easy-ts-safe-parse-json",
+  "title": "Безопасный parse JSON",
+  "category": "easy",
+  "language": "ts",
+  "pattern": "error-handling",
+  "statement": "Напиши функцию `safeParseJson<T>(raw: string): { ok: true; data: T } | { ok: false; error: string }`.\nПри успешном `JSON.parse` верни `{ ok: true, data }`.\nПри ошибке — `{ ok: false, error }` со строкой ошибки, без throw наружу.",
+  "examples": [
+    {
+      "input": "raw = '{\"a\":1}'",
+      "output": "{ ok: true, data: { a: 1 } }"
+    },
+    {
+      "input": "raw = '{bad'",
+      "output": "{ ok: false, error: '...' }"
+    }
+  ],
+  "constraints": ["не пробрасывать исключение наружу", "использовать union-результат"],
+  "starterCode": "type ParseResult<T> =\n  | { ok: true; data: T }\n  | { ok: false; error: string };\n\nfunction safeParseJson<T>(raw: string): ParseResult<T> {\n  // напиши решение\n}\n",
+  "rubric": {
+    "mustHave": ["try/catch вокруг JSON.parse", "discriminated union ok/data|error", "не бросает наружу"],
+    "failIf": ["возвращает null вместо ошибки", "теряет сообщение ошибки"],
+    "edgeCases": ["пустая строка", "валидный JSON-примитив", "огромная строка"]
+  },
+  "teacherFocus": ["discriminated unions", "ошибки как значения, а не исключения"],
+  "consoleEnabled": false
+}

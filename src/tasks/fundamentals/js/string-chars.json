@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-string-chars",
+  "title": "База: символы строки",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "strings",
+  "statement": "Напиши:\n- `reverseString(s)` — новую перевёрнутую строку (без `reverse` на исходной, можно split/join или цикл);\n- `onlyLettersLower(s)` — строка только из букв `a-zA-Z`, в нижнем регистре (остальное выкинуть).\nЭто кирпичи для valid-palindrome, valid-anagram и camel-snake.",
+  "examples": [
+    {
+      "input": "reverseString('ab12')",
+      "output": "'21ba'"
+    },
+    {
+      "input": "onlyLettersLower('AbC-12!')",
+      "output": "'abc'"
+    }
+  ],
+  "constraints": ["строки иммутабельны: собирай новую", "регистр в onlyLettersLower — toLowerCase"],
+  "starterCode": "function reverseString(s) {\n  // напиши решение\n}\n\nfunction onlyLettersLower(s) {\n  // напиши решение\n}\n\nconsole.log(reverseString('ab12'));\nconsole.log(onlyLettersLower('AbC-12!'));\n",
+  "rubric": {
+    "mustHave": ["reverseString перебирает символы и собирает результат", "onlyLettersLower фильтрует не-буквы и приводит к нижнему регистру"],
+    "failIf": ["мутирует вход как массив без сборки строки обратно в reverseString и ломает тип"],
+    "edgeCases": ["пустая строка", "только знаки препинания", "уже нижний регистр"]
+  },
+  "teacherFocus": ["s[i] и цикл — достаточно, split('') осторожен с суррогатами, для собеса ок", "palindrome = onlyLettersLower + два указателя", "anagram = countChars(onlyLettersLower(s))"],
+  "consoleEnabled": true
+}

@@ -1,0 +1,33 @@
+{
+  "id": "medium-js-longest-substring",
+  "title": "Longest Substring Without Repeating",
+  "category": "medium",
+  "language": "js",
+  "pattern": "sliding-window",
+  "statement": "Дана строка `s`. Найди длину самого длинного подстроки без повторяющихся символов.",
+  "examples": [
+    {
+      "input": "s = \"abcabcbb\"",
+      "output": "3",
+      "explanation": "\"abc\""
+    },
+    {
+      "input": "s = \"bbbbb\"",
+      "output": "1"
+    },
+    {
+      "input": "s = \"pwwkew\"",
+      "output": "3",
+      "explanation": "\"wke\""
+    }
+  ],
+  "constraints": ["0 <= s.length <= 5 * 10^4"],
+  "starterCode": "function lengthOfLongestSubstring(s) {\n  // напиши решение\n}\n\nconsole.log(lengthOfLongestSubstring('abcabcbb'));\n",
+  "rubric": {
+    "mustHave": ["variable sliding window", "отслеживание символов в окне (Set/Map)", "O(n)"],
+    "failIf": ["O(n^2) без необходимости", "не сжимает окно при дубликате"],
+    "edgeCases": ["пустая строка", "все уникальные", "все одинаковые", "unicode-символы"]
+  },
+  "teacherFocus": ["когда окно расширять/сжимать", "Set vs Map lastIndex", "применение в dedupe потоков"],
+  "consoleEnabled": true
+}

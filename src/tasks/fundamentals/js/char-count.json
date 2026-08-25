@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-char-count",
+  "title": "База: подсчёт символов в объекте",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Напиши `countChars(s)` — верни объект, где ключ это символ, значение — сколько раз он встретился.\nЭто главный кирпич для Two Sum, anagram, group-anagrams, intersection и top-k.",
+  "examples": [
+    {
+      "input": "s = 'aba'",
+      "output": "{ a: 2, b: 1 }"
+    },
+    {
+      "input": "s = ''",
+      "output": "{}"
+    }
+  ],
+  "constraints": ["один проход по строке", "пробелы и регистр учитывать"],
+  "starterCode": "function countChars(s) {\n  // напиши решение\n}\n\nconsole.log(countChars('aba'));\nconsole.log(countChars('hello'));\n",
+  "rubric": {
+    "mustHave": ["объект или Map как счётчик", "для каждого символа freq[ch] = (freq[ch] || 0) + 1", "пустая строка → пустой объект"],
+    "failIf": ["вложенный цикл для каждого символа считает заново (O(n^2))", "теряет символы"],
+    "edgeCases": ["пустая строка", "все символы одинаковые", "пробел в строке"]
+  },
+  "teacherFocus": ["freq[x] = (freq[x] || 0) + 1 — запомни как рефлекс", "тот же объект потом сравнивают (anagram) или сортируют ключи (top-k)", "Map vs обычный объект: для произвольных ключей лучше Map"],
+  "consoleEnabled": true
+}

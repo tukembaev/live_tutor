@@ -1,0 +1,27 @@
+{
+  "id": "medium-js-top-k-frequent-elements",
+  "title": "Top K Frequent Elements",
+  "category": "medium",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Дан массив целых чисел `nums` и число `k`.\nВерни `k` наиболее часто встречающихся элементов (в любом порядке).",
+  "examples": [
+    {
+      "input": "nums = [1,1,1,2,2,3], k = 2",
+      "output": "[1,2]"
+    },
+    {
+      "input": "nums = [1], k = 1",
+      "output": "[1]"
+    }
+  ],
+  "constraints": ["1 <= nums.length <= 10^5", "k <= число уникальных элементов"],
+  "starterCode": "function topKFrequent(nums, k) {\n  // напиши решение\n}\n\nconsole.log(topKFrequent([1, 1, 1, 2, 2, 3], 2));\n",
+  "rubric": {
+    "mustHave": ["считает частоты через Map", "выбирает top-k быстрее чем полная сортировка O(n log n) (bucket sort или сортировка записей Map)", "возвращает ровно k элементов"],
+    "failIf": ["сортирует исходный массив вместо подсчёта частот", "возвращает частоты вместо самих элементов"],
+    "edgeCases": ["k равен количеству уникальных элементов", "все элементы одинаковые", "все элементы уникальны"]
+  },
+  "teacherFocus": ["Map для частот", "bucket sort по частоте как O(n) альтернатива куче", "когда стоит использовать heap/priority queue"],
+  "consoleEnabled": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-valid-palindrome",
+  "title": "Валидный палиндром",
+  "category": "easy",
+  "language": "js",
+  "pattern": "two-pointers",
+  "statement": "Дана строка `s`. Верни `true`, если она палиндром после удаления всех не-буквенно-цифровых символов и приведения к нижнему регистру. Иначе `false`.",
+  "examples": [
+    {
+      "input": "s = \"A man, a plan, a canal: Panama\"",
+      "output": "true"
+    },
+    {
+      "input": "s = \"race a car\"",
+      "output": "false"
+    }
+  ],
+  "constraints": ["1 <= s.length <= 2 * 10^5"],
+  "starterCode": "function isPalindrome(s) {\n  // напиши решение\n}\n\nconsole.log(isPalindrome('A man, a plan, a canal: Panama'));\n",
+  "rubric": {
+    "mustHave": ["игнорирует пунктуацию/пробелы", "сравнение без учёта регистра", "желательно two pointers"],
+    "failIf": ["падает на пустой очищенной строке", "учитывает знаки препинания как значимые"],
+    "edgeCases": ["только знаки препинания", "один символ", "смешанный регистр"]
+  },
+  "teacherFocus": ["два указателя с краёв", "пропуск невалидных символов", "O(1) доп. памяти vs очистка строки"],
+  "consoleEnabled": true
+}

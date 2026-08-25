@@ -1,0 +1,31 @@
+{
+  "id": "easy-js-valid-parentheses",
+  "title": "Валидные скобки",
+  "category": "easy",
+  "language": "js",
+  "pattern": "stack",
+  "statement": "Дана строка `s`, содержащая только символы `'()[]{}'`.\nВерни `true`, если скобки корректно открыты и закрыты, иначе `false`.",
+  "examples": [
+    {
+      "input": "s = \"()[]{}\"",
+      "output": "true"
+    },
+    {
+      "input": "s = \"(]\"",
+      "output": "false"
+    },
+    {
+      "input": "s = \"([)]\"",
+      "output": "false"
+    }
+  ],
+  "constraints": ["1 <= s.length <= 10^4"],
+  "starterCode": "function isValid(s) {\n  // напиши решение\n}\n\nconsole.log(isValid('()[]{}'));\n",
+  "rubric": {
+    "mustHave": ["использует стек", "проверяет соответствие типов скобок", "стек пуст в конце при успехе"],
+    "failIf": ["не учитывает порядок вложенности", "принимает \"([)]\" как true"],
+    "edgeCases": ["одна скобка", "только закрывающие", "глубокая вложенность"]
+  },
+  "teacherFocus": ["стек для LIFO-соответствий", "map открывающих → закрывающих"],
+  "consoleEnabled": true
+}

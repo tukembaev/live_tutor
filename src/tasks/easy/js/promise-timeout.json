@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-promise-timeout",
+  "title": "Тайм-аут для промиса (withTimeout)",
+  "category": "easy",
+  "language": "js",
+  "pattern": "promises",
+  "statement": "Реализуй функцию `withTimeout(promise, ms)`.\nОна возвращает новый промис:\n- если исходный `promise` успел завершиться за `ms` миллисекунд — проксирует его результат (resolve или reject);\n- если не успел — режектит ошибкой с сообщением `'Timeout Error'`.\nНе забудь отменить таймер, если промис завершился вовремя (чтобы не было ложного таймаута).",
+  "examples": [
+    {
+      "input": "withTimeout(delay(20).then(() => 'ok'), 50)",
+      "output": "resolve 'ok'"
+    },
+    {
+      "input": "withTimeout(delay(80).then(() => 'ok'), 20)",
+      "output": "reject 'Timeout Error'"
+    }
+  ],
+  "constraints": ["сообщение ошибки строго 'Timeout Error'", "таймер нужно clearTimeout при завершении исходного промиса"],
+  "starterCode": "function delay(ms, value) {\n  return new Promise((resolve) => setTimeout(() => resolve(value), ms));\n}\n\nfunction withTimeout(promise, ms) {\n  // напиши решение\n}\n\nwithTimeout(delay(20, 'ok'), 50).then((v) => console.log('fast:', v));\nwithTimeout(delay(80, 'late'), 20).catch((err) => console.log('slow:', err.message));\n",
+  "rubric": {
+    "mustHave": ["гонка через Promise.race или ручной new Promise с setTimeout", "при таймауте reject с Error('Timeout Error') или объектом, у которого message === 'Timeout Error'", "clearTimeout если исходный промис завершился раньше"],
+    "failIf": ["не проксирует reject исходного промиса (глушит ошибку)", "таймаут срабатывает даже после успешного resolve", "меняет исходный промис вместо обёртки"],
+    "edgeCases": ["промис резолвится ровно на границе ms", "исходный промис режектится раньше таймаута", "ms = 0"]
+  },
+  "teacherFocus": ["Promise.race([promise, timeoutPromise]) — базовый приём", "всегда clearTimeout, иначе таймер живёт после успеха", "этот же паттерн потом соединяется с retry и promisePool"],
+  "consoleEnabled": true
+}

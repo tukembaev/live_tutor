@@ -1,0 +1,27 @@
+{
+  "id": "medium-js-daily-temperatures",
+  "title": "Daily Temperatures",
+  "category": "medium",
+  "language": "js",
+  "pattern": "stack",
+  "statement": "Дан массив `temperatures`.\nДля каждого дня верни, через сколько дней температура станет строго выше. Если такого дня нет — верни `0` для этого дня.",
+  "examples": [
+    {
+      "input": "temperatures = [73,74,75,71,69,72,76,73]",
+      "output": "[1,1,4,2,1,1,0,0]"
+    },
+    {
+      "input": "temperatures = [30,40,50,60]",
+      "output": "[1,1,1,0]"
+    }
+  ],
+  "constraints": ["1 <= temperatures.length <= 10^5"],
+  "starterCode": "function dailyTemperatures(temperatures) {\n  // напиши решение\n}\n\nconsole.log(dailyTemperatures([73, 74, 75, 71, 69, 72, 76, 73]));\n",
+  "rubric": {
+    "mustHave": ["использует monotonic stack индексов", "проходит по массиву один раз, O(n)", "при более тёплом дне выталкивает из стека все более холодные дни и записывает разницу индексов"],
+    "failIf": ["вложенный цикл O(n^2) без необходимости", "хранит температуры в стеке вместо индексов (усложняет вычисление разницы дней)"],
+    "edgeCases": ["температуры монотонно убывают (все ответы 0)", "температуры монотонно растут", "одинаковые температуры подряд"]
+  },
+  "teacherFocus": ["monotonic decreasing stack хранит индексы 'ожидающих' дней", "почему стек, а не два вложенных цикла — амортизированное O(n)", "паттерн применим к 'next greater element'"],
+  "consoleEnabled": true
+}

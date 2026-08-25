@@ -1,0 +1,24 @@
+{
+  "id": "fundamentals-ts-omit",
+  "title": "Тип Omit",
+  "category": "fundamentals",
+  "language": "ts",
+  "pattern": "utility-types",
+  "statement": "Дан тип `User` с полями `id`, `email`, `password`.\nСоздай тип `PublicUser`, который равен `User` без поля `password`, используя `Omit`.\nЗатем напиши функцию `toPublicUser(user: User): PublicUser`, которая возвращает объект без `password`.",
+  "examples": [
+    {
+      "input": "user = { id: 1, email: 'a@b.c', password: 'secret' }",
+      "output": "{ id: 1, email: 'a@b.c' }",
+      "explanation": "password удалён"
+    }
+  ],
+  "constraints": ["использовать Omit", "не возвращать password"],
+  "starterCode": "type User = {\n  id: number;\n  email: string;\n  password: string;\n};\n\n// создай PublicUser через Omit\n\nfunction toPublicUser(user: User) {\n  // напиши решение\n}\n",
+  "rubric": {
+    "mustHave": ["PublicUser через Omit", "функция возвращает объект без password", "типизация корректна"],
+    "failIf": ["password остаётся в результате", "не используется Omit"],
+    "edgeCases": ["лишние поля не должны попадать в результат"]
+  },
+  "teacherFocus": ["зачем нужны utility types", "Omit vs Pick", "безопасность данных на уровне типов"],
+  "consoleEnabled": false
+}

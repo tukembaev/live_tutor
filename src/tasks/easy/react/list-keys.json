@@ -1,0 +1,23 @@
+{
+  "id": "easy-react-list-keys",
+  "title": "Список с keys",
+  "category": "easy",
+  "language": "react",
+  "pattern": "lists-keys",
+  "statement": "Напиши компонент `TodoList`, который принимает `items: { id: string; text: string }[]` и рендерит `<ul>` со списком.\nУ каждого `<li>` должен быть стабильный `key={item.id}` (не индекс).",
+  "examples": [
+    {
+      "input": "items = [{id:'1',text:'Купить молоко'},{id:'2',text:'Код'}]",
+      "output": "два li с текстами задач"
+    }
+  ],
+  "constraints": ["key = id", "не использовать index как key"],
+  "starterCode": "type Todo = { id: string; text: string };\n\ntype Props = { items: Todo[] };\n\nexport function TodoList({ items }: Props) {\n  // напиши решение\n  return null;\n}\n",
+  "rubric": {
+    "mustHave": ["map по items", "key={item.id}", "рендерит text"],
+    "failIf": ["key={index}", "нет key"],
+    "edgeCases": ["пустой список", "одинаковые text при разных id"]
+  },
+  "teacherFocus": ["зачем нужны keys", "почему index — плохой key при перестановках"],
+  "consoleEnabled": false
+}

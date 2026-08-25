@@ -1,0 +1,24 @@
+{
+  "id": "easy-js-event-loop-order",
+  "title": "Порядок логов в Event Loop",
+  "category": "easy",
+  "language": "js",
+  "pattern": "event-loop",
+  "statement": "Дан фрагмент:\n```\nlog(1);\nsetTimeout(() => log(2), 0);\nPromise.resolve().then(() => {\n  log(3);\n  setTimeout(() => log(4), 0);\n});\nPromise.resolve().then(() => log(5));\nlog(6);\n```\nМикротаски (`Promise.then`) выполняются до макротасок (`setTimeout`).\nРеализуй `getExpectedOrder()` — верни массив чисел в том порядке, в котором они попадут в лог.\nВ starter-коде тот же фрагмент уже запускается: сравни свой ответ с `actual`.",
+  "examples": [
+    {
+      "input": "фрагмент из условия",
+      "output": "[1, 6, 3, 5, 2, 4]",
+      "explanation": "Сначала синхронный код 1 и 6, затем микротаски 3 и 5, затем макротаски 2 и 4 (4 попала в очередь только после 3)."
+    }
+  ],
+  "constraints": ["вернуть именно массив чисел", "не хардкодить ответ, не глядя в actual — сначала выведи порядок сам, потом сверь"],
+  "starterCode": "const actual = [];\nfunction log(n) {\n  actual.push(n);\n  console.log(n);\n}\n\nlog(1);\nsetTimeout(() => log(2), 0);\nPromise.resolve().then(() => {\n  log(3);\n  setTimeout(() => log(4), 0);\n});\nPromise.resolve().then(() => log(5));\nlog(6);\n\nfunction getExpectedOrder() {\n  // верни массив в порядке вывода, например [1, ...]\n}\n\nsetTimeout(() => {\n  console.log('expected', getExpectedOrder());\n  console.log('actual  ', actual);\n}, 30);\n",
+  "rubric": {
+    "mustHave": ["getExpectedOrder возвращает [1, 6, 3, 5, 2, 4]", "понимание: синхронный код → все микротаски текущего раунда → затем setTimeout"],
+    "failIf": ["ставит setTimeout раньше Promise.then", "думает, что вложенный setTimeout(4) идёт сразу после 3 до 5"],
+    "edgeCases": ["вложенный setTimeout ставится только когда выполнилась микротаска с 3", "два Promise.then подряд сохраняют порядок подписки"]
+  },
+  "teacherFocus": ["call stack → microtask queue → macrotask queue", "Promise.then/queueMicrotask — микро, setTimeout/setInterval — макро", "этот же вопрос почти всегда идёт устно на собесе рядом с Promise.all и async/await"],
+  "consoleEnabled": true
+}

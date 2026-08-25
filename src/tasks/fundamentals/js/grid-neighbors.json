@@ -1,0 +1,28 @@
+{
+  "id": "fundamentals-js-grid-neighbors",
+  "title": "База: соседи клетки в сетке",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "graph-bfs-dfs",
+  "statement": "Дана сетка `grid` (массив массивов) и координаты `(r, c)`.\nВерни массив соседних клеток **вверх/вниз/влево/вправо**, которые не выходят за границы. Диагонали не считаются.\nФормат элемента: `[nr, nc]`.\nЭто единственная «геометрия», которая нужна для number-of-islands.",
+  "examples": [
+    {
+      "input": "сетка 3x3, клетка (0, 0)",
+      "output": "[[0, 1], [1, 0]]",
+      "explanation": "только вправо и вниз"
+    },
+    {
+      "input": "клетка (1, 1) в 3x3",
+      "output": "четыре соседа"
+    }
+  ],
+  "constraints": ["dirs = [[-1,0],[1,0],[0,-1],[0,1]]", "проверить 0 <= nr < rows и 0 <= nc < cols"],
+  "starterCode": "function neighbors(grid, r, c) {\n  // напиши решение\n}\n\nconst grid = [\n  [1, 1, 0],\n  [1, 0, 0],\n  [0, 0, 1],\n];\nconsole.log(neighbors(grid, 0, 0));\nconsole.log(neighbors(grid, 1, 1));\n",
+  "rubric": {
+    "mustHave": ["четыре направления", "отсекает выход за границы", "не включает диагонали"],
+    "failIf": ["не проверяет границы и даёт отрицательные индексы", "ходит по диагонали"],
+    "edgeCases": ["угол", "край, не угол", "сетка 1x1"]
+  },
+  "teacherFocus": ["islands = для каждой '1' DFS/BFS по neighbors и пометка visited", "границы проверять ДО обращения к grid[nr][nc]", "тот же шаблон для любой задачи на матрице"],
+  "consoleEnabled": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-promise-delay",
+  "title": "База: свой delay на Promise",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "promises",
+  "statement": "Напиши `delay(ms, value)` — промис, который через `ms` миллисекунд резолвится значением `value`.\nСобери его через `new Promise((resolve) => setTimeout(...))`.\nЭто атом для withTimeout, retry, debounce и любого «подождать».",
+  "examples": [
+    {
+      "input": "delay(30, 'ok')",
+      "output": "через ~30мс resolve 'ok'"
+    }
+  ],
+  "constraints": ["вернуть Promise", "использовать setTimeout внутри конструктора"],
+  "starterCode": "function delay(ms, value) {\n  // напиши решение\n}\n\nconsole.log('start');\ndelay(40, 'ok').then((v) => console.log('done', v));\nconsole.log('after call');\n",
+  "rubric": {
+    "mustHave": ["return new Promise", "setTimeout вызывает resolve(value)", "код после delay() выполняется сразу, лог done — позже"],
+    "failIf": ["sleep через пустой цикл (блокирует поток)", "не возвращает промис, а сразу value"],
+    "edgeCases": ["ms = 0", "value = undefined", "value = 0"]
+  },
+  "teacherFocus": ["new Promise — ручное создание асинхронной операции", "then после delay — микротаска после макротаски таймера", "withTimeout = гонка delay(ms, timeoutError) и рабочего промиса"],
+  "consoleEnabled": true
+}

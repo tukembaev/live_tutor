@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-binary-search-intro",
+  "title": "База: бинарный поиск в отсортированном массиве",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "binary-search",
+  "statement": "Дан **отсортированный по возрастанию** массив `nums` и `target`.\nВерни индекс `target` или `-1`. Каждый шаг бери середину: если `nums[mid] < target` — ищи справа, иначе слева.\nБез `indexOf`. Это та же задача, что medium binary-search, но без «первого/последнего вхождения».",
+  "examples": [
+    {
+      "input": "nums = [1, 3, 5, 7, 9], target = 7",
+      "output": "3"
+    },
+    {
+      "input": "nums = [1, 3, 5], target = 2",
+      "output": "-1"
+    }
+  ],
+  "constraints": ["O(log n)", "массив уже отсортирован"],
+  "starterCode": "function binarySearch(nums, target) {\n  // left, right, mid\n}\n\nconsole.log(binarySearch([1, 3, 5, 7, 9], 7));\nconsole.log(binarySearch([1, 3, 5, 7, 9], 1));\nconsole.log(binarySearch([1, 3, 5], 2));\n",
+  "rubric": {
+    "mustHave": ["пока left <= right считает mid", "сужает диапазон, не пропускает mid ± 1 ошибкой бесконечного цикла", "возвращает -1 если не нашли"],
+    "failIf": ["линейный scan", "зацикливается когда left/right не сдвигаются"],
+    "edgeCases": ["target — первый элемент", "target — последний", "пустой массив", "один элемент"]
+  },
+  "teacherFocus": ["инвариант: target если есть, лежит в [left, right]", "ошибка mid = (left+right)>>1 и забытый left = mid+1", "two-sum-ii можно решать так, но два указателя проще"],
+  "consoleEnabled": true
+}

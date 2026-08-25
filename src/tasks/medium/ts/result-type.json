@@ -1,0 +1,27 @@
+{
+  "id": "medium-ts-result-type",
+  "title": "Result<T, E>",
+  "category": "medium",
+  "language": "ts",
+  "pattern": "generics",
+  "statement": "Реализуй тип `Result<T, E> = { ok: true; value: T } | { ok: false; error: E }` и функции:\n- `ok<T>(value: T)`\n- `err<E>(error: E)`\n- `map<T, U, E>(result: Result<T, E>, fn: (value: T) => U): Result<U, E>`\n`map` применяет `fn` только если `ok === true`.",
+  "examples": [
+    {
+      "input": "map(ok(2), (x) => x * 2)",
+      "output": "{ ok: true, value: 4 }"
+    },
+    {
+      "input": "map(err('fail'), (x) => x * 2)",
+      "output": "{ ok: false, error: 'fail' }"
+    }
+  ],
+  "constraints": ["строго типизировать дженерики", "не бросать исключения"],
+  "starterCode": "type Result<T, E> =\n  | { ok: true; value: T }\n  | { ok: false; error: E };\n\nfunction ok<T>(value: T): Result<T, never> {\n  // напиши решение\n}\n\nfunction err<E>(error: E): Result<never, E> {\n  // напиши решение\n}\n\nfunction map<T, U, E>(result: Result<T, E>, fn: (value: T) => U): Result<U, E> {\n  // напиши решение\n}\n",
+  "rubric": {
+    "mustHave": ["ok/err хелперы", "map не трогает error-ветку", "сохраняет типы"],
+    "failIf": ["map вызывает fn на error", "теряет error"],
+    "edgeCases": ["map в цепочке", "error не строка"]
+  },
+  "teacherFocus": ["railway-oriented programming", "Result vs throw", "сужение типов по ok"],
+  "consoleEnabled": false
+}

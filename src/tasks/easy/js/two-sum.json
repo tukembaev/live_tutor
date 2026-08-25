@@ -1,0 +1,28 @@
+{
+  "id": "easy-js-two-sum",
+  "title": "Two Sum",
+  "category": "easy",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Дан массив целых чисел `nums` и целое `target`.\nВерни индексы двух чисел, сумма которых равна `target`.\nГарантируется ровно одно решение. Один и тот же элемент нельзя использовать дважды.",
+  "examples": [
+    {
+      "input": "nums = [2,7,11,15], target = 9",
+      "output": "[0,1]",
+      "explanation": "2 + 7 = 9"
+    },
+    {
+      "input": "nums = [3,2,4], target = 6",
+      "output": "[1,2]"
+    }
+  ],
+  "constraints": ["2 <= nums.length <= 10^4", "ровно одно решение"],
+  "starterCode": "function twoSum(nums, target) {\n  // напиши решение\n}\n\nconsole.log(twoSum([2, 7, 11, 15], 9));\n",
+  "rubric": {
+    "mustHave": ["возвращает корректные индексы", "не использует один индекс дважды", "желательно O(n) через hash map"],
+    "failIf": ["возвращает значения вместо индексов", "ломается на дубликатах значений"],
+    "edgeCases": ["отрицательные числа", "дубликаты значений", "ответ в конце массива"]
+  },
+  "teacherFocus": ["почему hash map даёт O(n)", "храним complement → index", "trade-off память/время"],
+  "consoleEnabled": true
+}

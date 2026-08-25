@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-event-loop-basic",
+  "title": "База: sync, then, setTimeout",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "event-loop",
+  "statement": "Заполни `getExpectedOrder()` для короткого фрагмента:\n```\nlog(1);\nsetTimeout(() => log(2), 0);\nPromise.resolve().then(() => log(3));\nlog(4);\n```\nПравило: весь синхронный код, затем все микротаски (`then`), затем макротаски (`setTimeout`).\nКогда это станет рефлексом — easy event-loop с вложенным timeout решится за минуту.",
+  "examples": [
+    {
+      "input": "фрагмент из условия",
+      "output": "[1, 4, 3, 2]"
+    }
+  ],
+  "constraints": ["вернуть массив чисел"],
+  "starterCode": "const actual = [];\nfunction log(n) {\n  actual.push(n);\n  console.log(n);\n}\n\nlog(1);\nsetTimeout(() => log(2), 0);\nPromise.resolve().then(() => log(3));\nlog(4);\n\nfunction getExpectedOrder() {\n  // верни порядок, например [1, ...]\n}\n\nsetTimeout(() => {\n  console.log('expected', getExpectedOrder());\n  console.log('actual  ', actual);\n}, 20);\n",
+  "rubric": {
+    "mustHave": ["ответ [1, 4, 3, 2]", "then раньше setTimeout"],
+    "failIf": ["2 раньше 3", "4 после асинхронных логов"],
+    "edgeCases": ["setTimeout 0 всё равно макротаска"]
+  },
+  "teacherFocus": ["синхронный стек опустошается целиком", "очередь микротасок приоритетнее таймеров", "вложенные then/timeout — следующая задача easy-js-event-loop-order"],
+  "consoleEnabled": true
+}

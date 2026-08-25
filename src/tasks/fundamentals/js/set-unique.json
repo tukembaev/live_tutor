@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-set-unique",
+  "title": "База: уникальные значения через Set",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Напиши две функции:\n- `unique(nums)` — массив без дубликатов, порядок первого появления;\n- `hasDuplicate(nums)` — `true`, если в массиве есть повтор.\nИспользуй `Set`. Это база для contains-duplicate, unique-by-id и пересечения массивов.",
+  "examples": [
+    {
+      "input": "nums = [1, 2, 1, 3]",
+      "output": "unique → [1, 2, 3]; hasDuplicate → true"
+    },
+    {
+      "input": "nums = [4, 5]",
+      "output": "unique → [4, 5]; hasDuplicate → false"
+    }
+  ],
+  "constraints": ["O(n) через Set", "unique сохраняет порядок первых вхождений"],
+  "starterCode": "function unique(nums) {\n  // напиши решение\n}\n\nfunction hasDuplicate(nums) {\n  // напиши решение\n}\n\nconsole.log(unique([1, 2, 1, 3]));\nconsole.log(hasDuplicate([1, 2, 1, 3]));\nconsole.log(hasDuplicate([4, 5]));\n",
+  "rubric": {
+    "mustHave": ["Set для проверки «уже видели»", "hasDuplicate может выйти раньше, как только повтор найден", "unique не мутирует вход"],
+    "failIf": ["квадратичный indexOf в двойном цикле", "unique сортирует и тем самым меняет порядок"],
+    "edgeCases": ["пустой массив", "все элементы одинаковые", "все уникальные"]
+  },
+  "teacherFocus": ["Set.has — O(1), в отличие от array.includes O(n)", "hasDuplicate — упрощённый contains-duplicate", "для объектов Set сравнивает ссылки, поэтому unique-by-id хранит id, а не весь объект"],
+  "consoleEnabled": true
+}

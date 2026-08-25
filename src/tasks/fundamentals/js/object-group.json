@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-object-group",
+  "title": "База: группировка в объект",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Дан массив строк. Сгруппируй их **по длине**: ключ — длина, значение — массив слов этой длины в исходном порядке.\nНе нужен keyFn — ключ всегда `word.length`. Это упрощённый groupBy и двоюродный брат group-anagrams (там ключ — отсортированные буквы).",
+  "examples": [
+    {
+      "input": "['eat', 'tea', 'hi', 'bat']",
+      "output": "{ '2': ['hi'], '3': ['eat', 'tea', 'bat'] }"
+    }
+  ],
+  "constraints": ["один проход", "не мутировать вход"],
+  "starterCode": "function groupByLength(words) {\n  // напиши решение\n}\n\nconsole.log(groupByLength(['eat', 'tea', 'hi', 'bat']));\nconsole.log(groupByLength([]));\n",
+  "rubric": {
+    "mustHave": ["объект-аккумулятор", "если ключа нет — создать массив, затем push", "порядок слов внутри группы как во входе"],
+    "failIf": ["перезаписывает массив группы вместо push", "теряет слова"],
+    "edgeCases": ["пустой массив", "все длины разные", "все длины одинаковые"]
+  },
+  "teacherFocus": ["groups[key] ||= []; groups[key].push(item)", "anagrams: key = word.split('').sort().join('')", "list-to-tree: Map по id вместо группировки по length"],
+  "consoleEnabled": true
+}

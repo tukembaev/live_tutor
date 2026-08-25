@@ -1,0 +1,28 @@
+{
+  "id": "easy-js-unique-by-key",
+  "title": "Уникальные объекты по ключу id",
+  "category": "easy",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Дан массив объектов вида `{ id, name, ... }`.\nВерни новый массив, в котором каждый `id` встречается один раз. При дубликатах оставляй **первое** вхождение.\nСложность O(n) через `Set` или объект-словарь. Исходный массив не мутировать.",
+  "examples": [
+    {
+      "input": "[{ id: 1, name: 'A' }, { id: 1, name: 'A' }, { id: 2, name: 'B' }]",
+      "output": "[{ id: 1, name: 'A' }, { id: 2, name: 'B' }]"
+    },
+    {
+      "input": "[{ id: 3, name: 'X' }, { id: 1, name: 'Y' }, { id: 3, name: 'Z' }]",
+      "output": "[{ id: 3, name: 'X' }, { id: 1, name: 'Y' }]",
+      "explanation": "Для id=3 остаётся первый объект, 'Z' отбрасывается."
+    }
+  ],
+  "constraints": ["O(n) время", "сохранить исходный порядок первых вхождений"],
+  "starterCode": "function uniqueById(items) {\n  // напиши решение\n}\n\nconsole.log(\n  uniqueById([\n    { id: 1, name: 'A' },\n    { id: 1, name: 'A' },\n    { id: 2, name: 'B' },\n    { id: 3, name: 'C' },\n    { id: 2, name: 'D' },\n  ]),\n);\n",
+  "rubric": {
+    "mustHave": ["Set/объект seen с уже встреченными id", "один проход по массиву", "не мутирует входной массив"],
+    "failIf": ["сравнивает объекты через JSON.stringify всего объекта вместо ключа id", "квадратичный filter+find", "оставляет последнее вхождение вместо первого"],
+    "edgeCases": ["пустой массив", "все id уникальны", "все id одинаковые", "id = 0"]
+  },
+  "teacherFocus": ["Set.has — O(1) проверка «уже видели»", "тот же приём, что contains-duplicate, только сохраняем объекты", "на собесе часто просят uniqueBy(items, key) — обобщи до произвольного ключа"],
+  "consoleEnabled": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "fundamentals-js-fibonacci-iter",
+  "title": "База: Фибоначчи циклом",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "dynamic-programming",
+  "statement": "Напиши `fib(n)`: `fib(0)=0`, `fib(1)=1`, дальше каждое число — сумма двух предыдущих.\nСделай **циклом с двумя переменными**, не наивной рекурсией (она взрывается по времени).\nClimbing Stairs — это буквально fib(n+1).",
+  "examples": [
+    {
+      "input": "n = 6",
+      "output": "8",
+      "explanation": "0 1 1 2 3 5 8"
+    },
+    {
+      "input": "n = 0 / n = 1",
+      "output": "0 / 1"
+    }
+  ],
+  "constraints": ["0 <= n <= 40", "O(n) время, O(1) память"],
+  "starterCode": "function fib(n) {\n  // напиши решение циклом\n}\n\nconsole.log(fib(0), fib(1), fib(6), fib(10));\n",
+  "rubric": {
+    "mustHave": ["базы 0 и 1", "цикл обновляет пару предыдущих чисел", "не экспоненциальная рекурсия без кэша"],
+    "failIf": ["чистая рекурсия fib(n-1)+fib(n-2) без мемо"],
+    "edgeCases": ["n = 0", "n = 1", "n = 2"]
+  },
+  "teacherFocus": ["dp: следующий шаг из уже посчитанных", "climbing stairs: ways(n) = ways(n-1)+ways(n-2)", "мемоизация — та же идея, что memoize для функций"],
+  "consoleEnabled": true
+}

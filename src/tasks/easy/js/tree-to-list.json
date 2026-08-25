@@ -1,0 +1,23 @@
+{
+  "id": "easy-js-tree-to-list",
+  "title": "Дерево в плоский список",
+  "category": "easy",
+  "language": "js",
+  "pattern": "trees",
+  "statement": "Дан корень дерева `{ id, name, children }` (или массив корней).\nСобери одноуровневый массив всех узлов. Поле `children` в результате можно опустить.\nОбход — DFS (рекурсия или стек) либо BFS. Порядок: родитель раньше своих детей (preorder).",
+  "examples": [
+    {
+      "input": "{ id: 1, name: 'root', children: [{ id: 2, name: 'a', children: [] }, { id: 3, name: 'b', children: [] }] }",
+      "output": "[{ id: 1, name: 'root' }, { id: 2, name: 'a' }, { id: 3, name: 'b' }]"
+    }
+  ],
+  "constraints": ["рекурсия или явный стек", "не падать, если children отсутствует"],
+  "starterCode": "function treeToList(tree) {\n  // напиши решение\n}\n\nconst tree = {\n  id: 1,\n  name: 'root',\n  children: [\n    { id: 2, name: 'a', children: [{ id: 4, name: 'a1', children: [] }] },\n    { id: 3, name: 'b', children: [] },\n  ],\n};\n\nconsole.log(treeToList(tree));\n",
+  "rubric": {
+    "mustHave": ["обходит узел, затем рекурсивно всех children", "складывает узлы в один массив", "корректно работает, если children нет или это пустой массив"],
+    "failIf": ["теряет вложенные уровни (только первый уровень)", "бесконечная рекурсия из-за обхода без проверки children"],
+    "edgeCases": ["лист без children", "массив из нескольких корней", "глубокая вложенность", "пустой массив корней"]
+  },
+  "teacherFocus": ["DFS preorder — тот же обход, что invert-binary-tree / max-depth, только children[] вместо left/right", "итеративный стек как альтернатива рекурсии", "парная задача к list-to-tree: туда-обратно должно сохранять все id"],
+  "consoleEnabled": true
+}

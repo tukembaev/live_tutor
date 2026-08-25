@@ -1,0 +1,24 @@
+{
+  "id": "medium-js-min-stack",
+  "title": "Min Stack",
+  "category": "medium",
+  "language": "js",
+  "pattern": "stack",
+  "statement": "Реализуй класс `MinStack` с методами:\n- `push(val)` — добавить значение на стек;\n- `pop()` — удалить верхний элемент;\n- `top()` — вернуть верхний элемент;\n- `getMin()` — вернуть минимальный элемент в стеке.\nВсе операции должны работать за O(1).",
+  "examples": [
+    {
+      "input": "push(-2); push(0); push(-3); getMin(); pop(); top(); getMin()",
+      "output": "-3, (после pop) 0, -2",
+      "explanation": "getMin() сразу после push(-3) вернёт -3, после pop() top() вернёт 0, а getMin() вернёт -2"
+    }
+  ],
+  "constraints": ["все операции O(1)", "pop/top/getMin вызываются только на непустом стеке"],
+  "starterCode": "class MinStack {\n  constructor() {\n    // напиши решение\n  }\n\n  push(val) {\n    // напиши решение\n  }\n\n  pop() {\n    // напиши решение\n  }\n\n  top() {\n    // напиши решение\n  }\n\n  getMin() {\n    // напиши решение\n  }\n}\n\nconst s = new MinStack();\ns.push(-2);\ns.push(0);\ns.push(-3);\nconsole.log(s.getMin());\ns.pop();\nconsole.log(s.top());\nconsole.log(s.getMin());\n",
+  "rubric": {
+    "mustHave": ["все 4 операции O(1)", "getMin корректен после pop (используется вспомогательный стек минимумов или пары [val, currentMin])", "top/pop работают с верхушкой основного стека"],
+    "failIf": ["getMin пересчитывает минимум за O(n) на каждом вызове", "минимум не восстанавливается корректно после pop"],
+    "edgeCases": ["push одинаковых минимальных значений подряд", "стек из одного элемента", "чередование push/pop"]
+  },
+  "teacherFocus": ["вспомогательный стек минимумов, синхронизированный с основным", "альтернатива: хранить пары [value, minSoFar]", "почему наивный пересчёт минимума ломает O(1)"],
+  "consoleEnabled": true
+}

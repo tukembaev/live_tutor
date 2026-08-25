@@ -1,0 +1,27 @@
+{
+  "id": "medium-js-group-anagrams",
+  "title": "Group Anagrams",
+  "category": "medium",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Дан массив строк `strs`.\nСгруппируй анаграммы вместе. Верни массив групп (порядок групп и внутри групп не важен).",
+  "examples": [
+    {
+      "input": "strs = [\"eat\",\"tea\",\"tan\",\"ate\",\"nat\",\"bat\"]",
+      "output": "[[\"eat\",\"tea\",\"ate\"],[\"tan\",\"nat\"],[\"bat\"]]"
+    },
+    {
+      "input": "strs = [\"\"]",
+      "output": "[[\"\"]]"
+    }
+  ],
+  "constraints": ["1 <= strs.length <= 10^4", "0 <= strs[i].length <= 100", "только строчные латинские буквы"],
+  "starterCode": "function groupAnagrams(strs) {\n  // напиши решение\n}\n\nconsole.log(groupAnagrams(['eat', 'tea', 'tan', 'ate', 'nat', 'bat']));\n",
+  "rubric": {
+    "mustHave": ["ключ группировки — отсортированная строка или частотная подпись", "использует Map/объект для группировки", "O(n * k log k) или лучше"],
+    "failIf": ["сравнивает каждую строку с каждой O(n^2)", "теряет строки при группировке"],
+    "edgeCases": ["пустая строка в массиве", "один элемент", "все строки — анаграммы друг друга"]
+  },
+  "teacherFocus": ["канонический ключ (сортировка символов или счётчик)", "Map<key, string[]> как аккумулятор", "почему частотная подпись быстрее сортировки"],
+  "consoleEnabled": true
+}

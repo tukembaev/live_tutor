@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-valid-anagram",
+  "title": "Valid Anagram",
+  "category": "easy",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Даны строки `s` и `t`.\nВерни `true`, если `t` является анаграммой `s` (состоит из тех же символов в том же количестве), иначе `false`.",
+  "examples": [
+    {
+      "input": "s = \"anagram\", t = \"nagaram\"",
+      "output": "true"
+    },
+    {
+      "input": "s = \"rat\", t = \"car\"",
+      "output": "false"
+    }
+  ],
+  "constraints": ["1 <= s.length, t.length <= 5 * 10^4"],
+  "starterCode": "function isAnagram(s, t) {\n  // напиши решение\n}\n\nconsole.log(isAnagram('anagram', 'nagaram'));\n",
+  "rubric": {
+    "mustHave": ["сравнивает длины как быструю отсечку", "считает частоты символов через объект/Map", "O(n)"],
+    "failIf": ["сортировка строк как единственный подход без упоминания альтернативы", "не проверяет длины"],
+    "edgeCases": ["разная длина строк", "одинаковые строки", "unicode/регистр"]
+  },
+  "teacherFocus": ["частотный массив/Map как альтернатива сортировке", "почему сортировка O(n log n), а частоты O(n)"],
+  "consoleEnabled": true
+}

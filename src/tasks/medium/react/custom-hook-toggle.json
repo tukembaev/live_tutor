@@ -1,0 +1,27 @@
+{
+  "id": "medium-react-custom-hook-toggle",
+  "title": "Кастомный хук useToggle",
+  "category": "medium",
+  "language": "react",
+  "pattern": "custom-hooks",
+  "statement": "Напиши хук `useToggle(initial = false)`, который возвращает `[value, toggle, setTrue, setFalse]`.\n`toggle` переключает boolean, `setTrue`/`setFalse` явно ставят значение.\nПокажи использование в компоненте `ToggleDemo` с кнопками.",
+  "examples": [
+    {
+      "input": "initial=false, клик toggle",
+      "output": "value становится true"
+    },
+    {
+      "input": "клик setFalse",
+      "output": "value становится false"
+    }
+  ],
+  "constraints": ["хук начинается с use", "состояние через useState"],
+  "starterCode": "import { useState } from 'react';\n\nexport function useToggle(initial = false) {\n  // напиши решение\n}\n\nexport function ToggleDemo() {\n  // используй useToggle\n  return null;\n}\n",
+  "rubric": {
+    "mustHave": ["useToggle возвращает value + 3 действия", "ToggleDemo использует хук", "toggle инвертирует"],
+    "failIf": ["логика toggle прямо в компоненте без хука", "setTrue/setFalse отсутствуют"],
+    "edgeCases": ["initial=true", "многократный toggle"]
+  },
+  "teacherFocus": ["вынос логики в custom hooks", "стабильный API хука", "переиспользование"],
+  "consoleEnabled": false
+}

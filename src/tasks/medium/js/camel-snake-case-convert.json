@@ -1,0 +1,27 @@
+{
+  "id": "medium-js-camel-snake-case-convert",
+  "title": "Конвертация ключей объекта camelCase ↔ snake_case (рекурсивно)",
+  "category": "medium",
+  "language": "js",
+  "pattern": "recursion",
+  "statement": "Реализуй две функции:\n- `toCamelCase(value)` — рекурсивно переводит все ключи объектов (включая вложенные объекты и объекты внутри массивов) из `snake_case` в `camelCase`;\n- `toSnakeCase(value)` — обратное преобразование из `camelCase` в `snake_case`.\nЗначения (не ключи) не должны изменяться, кроме рекурсивного захода внутрь вложенных структур.",
+  "examples": [
+    {
+      "input": "toCamelCase({ user_name: 'Ada', user_info: { last_login_at: '2024-01-01' } })",
+      "output": "{ userName: 'Ada', userInfo: { lastLoginAt: '2024-01-01' } }"
+    },
+    {
+      "input": "toSnakeCase({ userName: 'Ada', items: [{ itemId: 1 }] })",
+      "output": "{ user_name: 'Ada', items: [{ item_id: 1 }] }"
+    }
+  ],
+  "constraints": ["рекурсивно обрабатывать вложенные объекты и массивы объектов", "не изменять примитивные значения"],
+  "starterCode": "function toCamelCase(value) {\n  // напиши решение\n}\n\nfunction toSnakeCase(value) {\n  // напиши решение\n}\n\nconsole.log(toCamelCase({ user_name: 'Ada', user_info: { last_login_at: '2024-01-01' } }));\nconsole.log(toSnakeCase({ userName: 'Ada', items: [{ itemId: 1 }] }));\n",
+  "rubric": {
+    "mustHave": ["рекурсивно обходит вложенные объекты и массивы, а не только верхний уровень ключей", "корректно конвертирует сами строки ключей (регулярное выражение или посимвольная обработка)", "не трогает значения, которые не являются объектами/массивами (числа, строки-значения, null)"],
+    "failIf": ["конвертирует только ключи верхнего уровня, игнорируя вложенные объекты", "ломается на массивах объектов (например items: [...])"],
+    "edgeCases": ["пустой объект", "массив объектов внутри значения", "ключи без underscore/без camelCase паттерна (не должны измениться)", "null/undefined значения полей"]
+  },
+  "teacherFocus": ["регулярка для snake→camel: /_([a-z])/g с заменой на toUpperCase группы; для camel→snake: /([A-Z])/g с заменой на _ + toLowerCase", "рекурсивный обход как в deepClone/deepEqual — Array.isArray проверка перед типовой веткой object", "частый вопрос при интеграции backend (snake_case API) с frontend (camelCase в коде)"],
+  "consoleEnabled": true
+}

@@ -1,0 +1,28 @@
+{
+  "id": "fundamentals-js-destructuring",
+  "title": "Деструктуризация объекта",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "destructuring",
+  "statement": "Напиши функцию `getUserSummary(user)`, которая принимает объект пользователя и возвращает строку вида `\"Name: <name>, Age: <age>\"`.\nИспользуй деструктуризацию. Если `age` нет — подставь `0`.",
+  "examples": [
+    {
+      "input": "user = { name: 'Anna', age: 25 }",
+      "output": "\"Name: Anna, Age: 25\""
+    },
+    {
+      "input": "user = { name: 'Bob' }",
+      "output": "\"Name: Bob, Age: 0\"",
+      "explanation": "age отсутствует → 0"
+    }
+  ],
+  "constraints": ["user всегда объект", "name всегда строка"],
+  "starterCode": "function getUserSummary(user) {\n  // напиши решение\n}\n\nconsole.log(getUserSummary({ name: 'Anna', age: 25 }));\n",
+  "rubric": {
+    "mustHave": ["использует деструктуризацию", "корректный формат строки", "дефолт age = 0"],
+    "failIf": ["обращение к полям только через user.name без деструктуризации", "падает если age отсутствует"],
+    "edgeCases": ["нет age", "age = 0", "пустая строка name"]
+  },
+  "teacherFocus": ["default values в деструктуризации", "когда деструктуризация делает код читаемее"],
+  "consoleEnabled": true
+}

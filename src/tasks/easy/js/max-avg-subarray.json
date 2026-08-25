@@ -1,0 +1,28 @@
+{
+  "id": "easy-js-max-avg-subarray",
+  "title": "Максимальное среднее подоконца",
+  "category": "easy",
+  "language": "js",
+  "pattern": "sliding-window",
+  "statement": "Дан массив `nums` и целое `k`.\nНайди непрерывное подоконце длины `k` с максимальной суммой и верни его среднее значение (число).",
+  "examples": [
+    {
+      "input": "nums = [1,12,-5,-6,50,3], k = 4",
+      "output": "12.75",
+      "explanation": "подоконце [12,-5,-6,50]"
+    },
+    {
+      "input": "nums = [5], k = 1",
+      "output": "5"
+    }
+  ],
+  "constraints": ["1 <= k <= nums.length <= 10^5"],
+  "starterCode": "function findMaxAverage(nums, k) {\n  // напиши решение\n}\n\nconsole.log(findMaxAverage([1, 12, -5, -6, 50, 3], 4));\n",
+  "rubric": {
+    "mustHave": ["скользящее окно фиксированной длины k", "корректное среднее", "O(n) без пересчёта суммы с нуля каждый раз"],
+    "failIf": ["вложенные циклы O(n*k) без необходимости", "неверный размер окна"],
+    "edgeCases": ["k = 1", "k = nums.length", "отрицательные числа"]
+  },
+  "teacherFocus": ["фиксированное окно: add right, remove left", "когда sliding window лучше brute force"],
+  "consoleEnabled": true
+}

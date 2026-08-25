@@ -1,0 +1,27 @@
+{
+  "id": "medium-js-remove-nth-node-from-end",
+  "title": "Remove Nth Node From End of List",
+  "category": "medium",
+  "language": "js",
+  "pattern": "linked-list",
+  "statement": "Дана голова односвязного списка и число `n`.\nУдали `n`-й узел с конца списка и верни голову результата. Реши за один проход.",
+  "examples": [
+    {
+      "input": "head = [1,2,3,4,5], n = 2",
+      "output": "[1,2,3,5]"
+    },
+    {
+      "input": "head = [1], n = 1",
+      "output": "[]"
+    }
+  ],
+  "constraints": ["1 <= число узлов <= 30", "1 <= n <= число узлов"],
+  "starterCode": "function ListNode(val, next = null) {\n  this.val = val;\n  this.next = next;\n}\n\nfunction arrayToList(arr) {\n  let head = null;\n  for (let i = arr.length - 1; i >= 0; i--) head = new ListNode(arr[i], head);\n  return head;\n}\n\nfunction listToArray(head) {\n  const res = [];\n  while (head) {\n    res.push(head.val);\n    head = head.next;\n  }\n  return res;\n}\n\nfunction removeNthFromEnd(head, n) {\n  // напиши решение за один проход (два указателя)\n}\n\nconsole.log(listToArray(removeNthFromEnd(arrayToList([1, 2, 3, 4, 5]), 2)));\n",
+  "rubric": {
+    "mustHave": ["использует dummy head для упрощения удаления первого узла", "два указателя со сдвигом на n шагов друг от друга (один проход)", "корректно удаляет узел, переподключая next"],
+    "failIf": ["два прохода: сначала считает длину, потом удаляет (работает, но не 'один проход' — должно быть отмечено как менее оптимальный вариант)", "не обрабатывает удаление головы списка"],
+    "edgeCases": ["n равен длине списка (удаление головы)", "список из одного узла", "n = 1 (удаление последнего узла)"]
+  },
+  "teacherFocus": ["dummy node снимает необходимость спец-обработки удаления головы", "два указателя с фиксированным зазором n для одного прохода", "почему зазор именно n, а не n-1"],
+  "consoleEnabled": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-callback-map",
+  "title": "База: свой map через callback",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "array-methods",
+  "statement": "Напиши `myMap(arr, fn)` — новый массив, где каждый элемент `fn(item, index)`.\nЦикл for, без `Array.prototype.map`.\nЭто мост от обычного цикла к полифиллу myMap/myFilter/myReduce: callback принимает элемент и индекс.",
+  "examples": [
+    {
+      "input": "myMap([10, 20], (x, i) => x + i)",
+      "output": "[10, 21]"
+    },
+    {
+      "input": "myMap([], fn)",
+      "output": "[]"
+    }
+  ],
+  "constraints": ["не использовать arr.map", "не мутировать arr", "передать в fn второй аргумент — индекс"],
+  "starterCode": "function myMap(arr, fn) {\n  // напиши решение\n}\n\nconsole.log(myMap([10, 20, 30], (x, i) => x + i));\nconsole.log(myMap([], (x) => x));\n",
+  "rubric": {
+    "mustHave": ["новый массив, push результата fn", "fn(arr[i], i)", "исходный массив без изменений"],
+    "failIf": ["вызывает arr.map", "мутирует arr", "не передаёт индекс"],
+    "edgeCases": ["пустой массив", "fn возвращает falsy (0, '') — их всё равно кладём в результат"]
+  },
+  "teacherFocus": ["функция как значение — основа compose, debounce, полифиллов", "filter = тот же цикл, push только если fn truthy", "reduce = тот же цикл, но вместо массива один acc"],
+  "consoleEnabled": true
+}

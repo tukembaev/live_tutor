@@ -1,0 +1,31 @@
+{
+  "id": "easy-js-run-length-encoding",
+  "title": "Run-Length Encoding",
+  "category": "easy",
+  "language": "js",
+  "pattern": "strings",
+  "statement": "Реализуй две функции:\n- `encode(str)` — сжимает серии одинаковых символов: `'AAABBCDDDD'` → `'A3B2C1D4'`;\n- `decode(str)` — обратная операция: `'A3B2C1D4'` → `'AAABBCDDDD'`.\nЧисло всегда пишем, даже если серия длины 1. Символы — латинские буквы, счётчик — целое ≥ 1 (может быть многозначным: `'A12'`).",
+  "examples": [
+    {
+      "input": "encode('AAABBCDDDD')",
+      "output": "'A3B2C1D4'"
+    },
+    {
+      "input": "decode('A3B2C1D4')",
+      "output": "'AAABBCDDDD'"
+    },
+    {
+      "input": "encode('A') / decode('A12')",
+      "output": "'A1' / 'A'.repeat(12)"
+    }
+  ],
+  "constraints": ["encode(decode(s)) и decode(encode(s)) должны сходиться на валидных строках", "счётчик может быть больше 9"],
+  "starterCode": "function encode(str) {\n  // напиши решение\n}\n\nfunction decode(str) {\n  // напиши решение\n}\n\nconsole.log(encode('AAABBCDDDD'));\nconsole.log(decode('A3B2C1D4'));\nconsole.log(decode(encode('A'.repeat(12))));\n",
+  "rubric": {
+    "mustHave": ["encode считает длину текущей серии и сбрасывает счётчик при смене символа", "decode читает букву, затем целиком число (не только одну цифру)", "пустая строка → пустая строка"],
+    "failIf": ["decode считает только одну цифру после буквы (ломается на A12)", "пропускает единицы (пишет A вместо A1) — по условию единицу нужно писать"],
+    "edgeCases": ["пустая строка", "все символы одинаковые", "все символы уникальные", "счётчик ≥ 10"]
+  },
+  "teacherFocus": ["два указателя / счётчик серии — родственник sliding window и группировки подряд идущих", "парсинг числа целиком, пока идут цифры", "на собесе часто просят только encode, decode — проверка аккуратности"],
+  "consoleEnabled": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-typeof-classify",
+  "title": "База: typeof, Array.isArray, null",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "objects",
+  "statement": "Напиши `classify(value)` — строку-тип:\n- `'null'` для `null` (не `'object'`!);\n- `'array'` для массивов;\n- иначе `typeof value` (`'number'`, `'string'`, `'object'`, `'function'` и т.д.).\nЭто развилка, с которой начинают deepClone и deepEqual.",
+  "examples": [
+    {
+      "input": "classify(null), classify([]), classify({}), classify(1)",
+      "output": "'null', 'array', 'object', 'number'"
+    }
+  ],
+  "constraints": ["null проверить раньше typeof", "массив отличить через Array.isArray"],
+  "starterCode": "function classify(value) {\n  // напиши решение\n}\n\nconsole.log(classify(null));\nconsole.log(classify([]));\nconsole.log(classify({ a: 1 }));\nconsole.log(classify(1));\nconsole.log(classify('x'));\nconsole.log(classify(undefined));\n",
+  "rubric": {
+    "mustHave": ["null → 'null'", "массив → 'array'", "остальное через typeof"],
+    "failIf": ["typeof null даёт 'object' и так и оставляет", "массив классифицирует как object"],
+    "edgeCases": ["null", "undefined", "функция", "Date (typeof 'object' — нормально для этой базы)"]
+  },
+  "teacherFocus": ["typeof null === 'object' — ловушка JS", "Array.isArray обязателен до обхода ключей", "в clone: примитив вернуть, array → [], object → {}, Date отдельно"],
+  "consoleEnabled": true
+}

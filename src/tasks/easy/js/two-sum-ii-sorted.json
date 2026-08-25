@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-two-sum-ii-sorted",
+  "title": "Two Sum II (Input Array Is Sorted)",
+  "category": "easy",
+  "language": "js",
+  "pattern": "two-pointers",
+  "statement": "Дан отсортированный по неубыванию массив целых чисел `numbers` (индексация с 1) и `target`.\nНайди два числа, сумма которых равна `target`, и верни их индексы `[index1, index2]` (1-based, index1 < index2).\nГарантируется ровно одно решение. Реши за O(n) без дополнительной хэш-таблицы.",
+  "examples": [
+    {
+      "input": "numbers = [2,7,11,15], target = 9",
+      "output": "[1,2]"
+    },
+    {
+      "input": "numbers = [2,3,4], target = 6",
+      "output": "[1,3]"
+    }
+  ],
+  "constraints": ["2 <= numbers.length <= 3 * 10^4", "массив отсортирован по неубыванию", "ровно одно решение"],
+  "starterCode": "function twoSum(numbers, target) {\n  // напиши решение\n}\n\nconsole.log(twoSum([2, 7, 11, 15], 9));\n",
+  "rubric": {
+    "mustHave": ["использует два указателя с краёв массива (left/right)", "возвращает 1-based индексы", "O(n) без hash map"],
+    "failIf": ["использует hash map, игнорируя условие отсортированности (не ошибка по сути, но не по условию — должно быть отмечено)", "возвращает 0-based индексы"],
+    "edgeCases": ["ответ на соседних элементах", "отрицательные числа", "минимальный массив из двух элементов"]
+  },
+  "teacherFocus": ["сортированность массива → two pointers вместо hash map", "почему сходимся к центру: если сумма мала — двигаем left, если велика — right", "разница с обычным Two Sum"],
+  "consoleEnabled": true
+}

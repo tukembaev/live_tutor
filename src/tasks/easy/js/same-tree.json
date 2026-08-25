@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-same-tree",
+  "title": "Same Tree",
+  "category": "easy",
+  "language": "js",
+  "pattern": "tree-dfs",
+  "statement": "Даны корни двух бинарных деревьев `p` и `q`.\nВерни `true`, если деревья структурно идентичны и значения соответствующих узлов совпадают.",
+  "examples": [
+    {
+      "input": "p = [1,2,3], q = [1,2,3]",
+      "output": "true"
+    },
+    {
+      "input": "p = [1,2], q = [1,null,2]",
+      "output": "false"
+    }
+  ],
+  "constraints": ["0 <= число узлов в каждом дереве <= 100"],
+  "starterCode": "function TreeNode(val, left = null, right = null) {\n  this.val = val;\n  this.left = left;\n  this.right = right;\n}\n\nfunction isSameTree(p, q) {\n  // напиши решение\n}\n\nconsole.log(isSameTree(new TreeNode(1, new TreeNode(2), new TreeNode(3)), new TreeNode(1, new TreeNode(2), new TreeNode(3))));\n",
+  "rubric": {
+    "mustHave": ["рекурсивно сравнивает val, left и right", "оба null → true; один null другой не null → false", "сравнивает значения только когда оба узла существуют"],
+    "failIf": ["сравнивает только значения без учёта структуры (позиции null)", "падает с ошибкой на null узлах вместо корректной проверки"],
+    "edgeCases": ["оба дерева пусты", "деревья разной формы, но одинаковый набор значений", "одно дерево — префикс другого"]
+  },
+  "teacherFocus": ["рекурсивное сравнение структуры + значений одновременно", "порядок проверок: сначала оба null, потом один null, потом values", "база для задач Subtree of Another Tree / Symmetric Tree"],
+  "consoleEnabled": true
+}

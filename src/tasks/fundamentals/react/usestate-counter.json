@@ -1,0 +1,29 @@
+{
+  "id": "fundamentals-react-usestate-counter",
+  "title": "useState: счётчик",
+  "category": "fundamentals",
+  "language": "react",
+  "pattern": "react-hooks",
+  "statement": "Напиши компонент `Counter`, который:\n1) показывает текущее число (старт = 0);\n2) имеет кнопки `+` и `-`;\n3) использует `useState`.\nМинимальное значение — 0 (ниже не уходить).",
+  "examples": [
+    {
+      "input": "клики: + + -",
+      "output": "на экране 1",
+      "explanation": "0 → 1 → 2 → 1"
+    },
+    {
+      "input": "клики: - -",
+      "output": "на экране 0",
+      "explanation": "не уходим ниже 0"
+    }
+  ],
+  "constraints": ["использовать useState", "не использовать внешние сторы"],
+  "starterCode": "import { useState } from 'react';\n\nexport function Counter() {\n  // напиши решение\n  return null;\n}\n",
+  "rubric": {
+    "mustHave": ["useState для числа", "кнопки увеличивают/уменьшают", "значение не ниже 0"],
+    "failIf": ["состояние в обычной переменной без useState", "можно уйти в отрицательные"],
+    "edgeCases": ["много кликов на -", "стартовое значение 0"]
+  },
+  "teacherFocus": ["зачем нужен useState", "как React перерисовывает UI при setState"],
+  "consoleEnabled": false
+}

@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-once-hof",
+  "title": "База: функция once (вызвать только раз)",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "closures",
+  "statement": "Напиши `once(fn)` — возвращает обёртку, которая вызывает `fn` только при первом вызове и запоминает результат. Повторные вызовы возвращают тот же результат, `fn` больше не трогают.\nПередай в `fn` аргументы первого вызова. Это мини-memoize и кусок EventEmitter.once.",
+  "examples": [
+    {
+      "input": "const f = once((x) => x * 2); f(3); f(10);",
+      "output": "оба раза 6, fn вызвана один раз"
+    }
+  ],
+  "constraints": ["замыкание: флаг called и saved", "аргументы только первого вызова имеют значение"],
+  "starterCode": "function once(fn) {\n  // напиши решение\n}\n\nlet calls = 0;\nconst f = once((x) => {\n  calls += 1;\n  return x * 2;\n});\nconsole.log(f(3), f(10), f(1), calls);\n",
+  "rubric": {
+    "mustHave": ["флаг «уже вызывали» в замыкании", "сохраняет возвращаемое значение", "повторно не вызывает fn"],
+    "failIf": ["каждый вызов снова запускает fn", "теряет аргументы первого вызова"],
+    "edgeCases": ["fn возвращает undefined", "fn возвращает 0 (это валидный результат)", "обёртка вызывается 0 раз"]
+  },
+  "teacherFocus": ["called + result — простейший кэш", "memoize добавляет ключ из аргументов, once — кэш на «любой вызов»", "debounce/throttle тоже хранят флаг/таймер в замыкании"],
+  "consoleEnabled": true
+}

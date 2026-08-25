@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-rotate-array",
+  "title": "Rotate Array",
+  "category": "easy",
+  "language": "js",
+  "pattern": "two-pointers",
+  "statement": "Дан массив `nums` и число `k`.\nСдвинь элементы массива вправо на `k` позиций **на месте** (модифицируя `nums`, без возврата нового массива).",
+  "examples": [
+    {
+      "input": "nums = [1,2,3,4,5,6,7], k = 3",
+      "output": "[5,6,7,1,2,3,4]"
+    },
+    {
+      "input": "nums = [-1,-100,3,99], k = 2",
+      "output": "[3,99,-1,-100]"
+    }
+  ],
+  "constraints": ["1 <= nums.length <= 10^5", "0 <= k <= 10^5", "модификация на месте, O(1) доп. памяти"],
+  "starterCode": "function rotate(nums, k) {\n  // напиши решение, модифицируя nums на месте\n}\n\nconst arr = [1, 2, 3, 4, 5, 6, 7];\nrotate(arr, 3);\nconsole.log(arr);\n",
+  "rubric": {
+    "mustHave": ["корректно обрабатывает k > nums.length через k % length", "модифицирует массив на месте", "O(1) доп. памяти (реверсы) или явно поясняет trade-off при O(n) памяти"],
+    "failIf": ["падает или даёт неверный результат при k > length", "создаёт новый массив, когда явно требуется in-place"],
+    "edgeCases": ["k = 0", "k = nums.length", "k > nums.length", "массив из одного элемента"]
+  },
+  "teacherFocus": ["метод трёх реверсов для O(1) памяти", "k % length для нормализации сдвига", "trade-off in-place vs новый массив"],
+  "consoleEnabled": true
+}

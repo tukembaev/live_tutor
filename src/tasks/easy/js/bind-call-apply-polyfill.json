@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-bind-call-apply-polyfill",
+  "title": "Полифиллы bind() / call() / apply()",
+  "category": "easy",
+  "language": "js",
+  "pattern": "this-context",
+  "statement": "Реализуй на `Function.prototype` свои версии `myCall`, `myApply`, `myBind`, повторяющие поведение встроенных `call`, `apply`, `bind`:\n- `myCall(thisArg, ...args)` — вызывает функцию с указанным `this` и аргументами по одному;\n- `myApply(thisArg, argsArray)` — то же самое, но аргументы переданы массивом;\n- `myBind(thisArg, ...args)` — возвращает новую функцию с привязанным `this` и частично применёнными аргументами, которую можно вызвать позже.",
+  "examples": [
+    {
+      "input": "function greet(greeting) { return greeting + ', ' + this.name; }\ngreet.myCall({ name: 'Ada' }, 'Hi')",
+      "output": "\"Hi, Ada\""
+    },
+    {
+      "input": "const bound = greet.myBind({ name: 'Ada' }, 'Hello');\nbound()",
+      "output": "\"Hello, Ada\""
+    }
+  ],
+  "constraints": ["не использовать встроенные call/apply/bind внутри реализации (кроме как для проверки через сравнение)", "myBind должен возвращать вызываемую функцию, а не сразу результат"],
+  "starterCode": "Function.prototype.myCall = function (thisArg, ...args) {\n  // напиши решение\n};\n\nFunction.prototype.myApply = function (thisArg, argsArray) {\n  // напиши решение\n};\n\nFunction.prototype.myBind = function (thisArg, ...boundArgs) {\n  // напиши решение\n};\n\nfunction greet(greeting, punctuation) {\n  return greeting + ', ' + this.name + punctuation;\n}\n\nconsole.log(greet.myCall({ name: 'Ada' }, 'Hi', '!'));\nconsole.log(greet.myApply({ name: 'Ada' }, ['Hi', '!']));\nconst bound = greet.myBind({ name: 'Ada' }, 'Hello');\nconsole.log(bound('!'));\n",
+  "rubric": {
+    "mustHave": ["myCall/myApply временно присваивают функцию как метод thisArg (или используют аналогичный механизм) и вызывают её с нужным контекстом", "myBind возвращает именно функцию, а не результат, и объединяет boundArgs с аргументами последующего вызова", "все три корректно устанавливают this внутри вызываемой функции"],
+    "failIf": ["использует встроенные call/apply/bind как обёртку без реализации логики самостоятельно", "myBind вызывает функцию немедленно вместо возврата новой функции"],
+    "edgeCases": ["thisArg равен null/undefined", "вызов без дополнительных аргументов", "myBind с частично применёнными аргументами плюс аргументы при вызове"]
+  },
+  "teacherFocus": ["классический приём: obj.__temp = fn; obj.__temp(...args); delete obj.__temp (или Symbol как ключ, чтобы не столкнуться с существующими свойствами)", "myBind как частный случай curry — возвращает функцию, замыкающую thisArg и boundArgs", "это одна из самых частых задач 'напиши полифилл' на фронтенд-собесах"],
+  "consoleEnabled": true
+}

@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-nested-access",
+  "title": "База: безопасный доступ к вложенности",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "objects",
+  "statement": "Дан объект и массив ключей, например `['a', 'b', 'c']`.\nНапиши `getByKeys(obj, keys)` — иди по ключам по очереди. Если на шаге значение `null`/`undefined` — верни `undefined`, не падай.\nЭто упрощённый `get(obj, 'a.b.c')` без парсинга строки.",
+  "examples": [
+    {
+      "input": "obj = { a: { b: { c: 5 } } }, keys = ['a', 'b', 'c']",
+      "output": "5"
+    },
+    {
+      "input": "obj = { a: {} }, keys = ['a', 'b', 'c']",
+      "output": "undefined"
+    }
+  ],
+  "constraints": ["не использовать eval", "не падать TypeError"],
+  "starterCode": "function getByKeys(obj, keys) {\n  // напиши решение\n}\n\nconsole.log(getByKeys({ a: { b: { c: 5 } } }, ['a', 'b', 'c']));\nconsole.log(getByKeys({ a: {} }, ['a', 'b', 'c']));\nconsole.log(getByKeys(null, ['a']));\n",
+  "rubric": {
+    "mustHave": ["цикл по keys, текущее значение cur = cur[key]", "остановка если cur == null", "не бросает исключение"],
+    "failIf": ["obj.a.b.c напрямую без проверки", "падает на null"],
+    "edgeCases": ["пустой keys → вернуть сам obj", "obj = null", "ключ есть, значение 0 — это валидный ответ"]
+  },
+  "teacherFocus": ["безопасный спуск — ядро get-by-path, deepEqual и clone", "после этой задачи строковый path = split + эта функция", "optional chaining `?.` делает то же самое"],
+  "consoleEnabled": true
+}

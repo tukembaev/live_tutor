@@ -1,0 +1,31 @@
+{
+  "id": "fundamentals-js-stack-push-pop",
+  "title": "База: стек через массив",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "stack",
+  "statement": "Стек: последний пришёл — первый ушёл (`push` / `pop`).\nНапиши `isBalanced(s)` только для круглых скобок `(` и `)`.\nИдёшь по строке: `(` кладёшь в стек, `)` снимаешь. Если снимать нечего или в конце стек не пуст — скобки не сбалансированы.\nЭто упрощённый valid-parentheses (там ещё `[]{}`).",
+  "examples": [
+    {
+      "input": "s = '()()'",
+      "output": "true"
+    },
+    {
+      "input": "s = '(()'",
+      "output": "false"
+    },
+    {
+      "input": "s = '())('",
+      "output": "false"
+    }
+  ],
+  "constraints": ["использовать массив как стек", "только символы ( и )"],
+  "starterCode": "function isBalanced(s) {\n  // напиши решение через стек\n}\n\nconsole.log(isBalanced('()()'));\nconsole.log(isBalanced('(()'));\nconsole.log(isBalanced('())('));\n",
+  "rubric": {
+    "mustHave": ["массив stack, push на '(' и pop на ')'", "если pop при пустом стеке → false", "в конце stack.length === 0"],
+    "failIf": ["считает только разницу числа ( и ) без порядка (тогда '())(' станет true)"],
+    "edgeCases": ["пустая строка → true", "начинается с )", "все открывающие"]
+  },
+  "teacherFocus": ["стек помнит незакрытое", "valid-parentheses добавляет Map закрывающая → открывающая", "min-stack и daily-temperatures — тот же push/pop, но с числами"],
+  "consoleEnabled": true
+}

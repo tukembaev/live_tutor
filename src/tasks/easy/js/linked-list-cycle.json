@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-linked-list-cycle",
+  "title": "Linked List Cycle",
+  "category": "easy",
+  "language": "js",
+  "pattern": "linked-list",
+  "statement": "Дана голова односвязного списка.\nОпредели, есть ли в списке цикл (узел, на который есть ссылка из более позднего узла). Верни `true`/`false`.\nРешение должно работать за O(n) время и O(1) память (без Set/Map для отслеживания посещённых узлов).",
+  "examples": [
+    {
+      "input": "head = [3,2,0,-4], где последний узел ссылается на узел с индексом 1",
+      "output": "true"
+    },
+    {
+      "input": "head = [1], без цикла",
+      "output": "false"
+    }
+  ],
+  "constraints": ["0 <= число узлов <= 10^4", "требуется O(1) доп. памяти"],
+  "starterCode": "function ListNode(val, next = null) {\n  this.val = val;\n  this.next = next;\n}\n\nfunction buildWithCycle(values, cycleIndex) {\n  const nodes = values.map((v) => new ListNode(v));\n  for (let i = 0; i < nodes.length - 1; i++) nodes[i].next = nodes[i + 1];\n  if (cycleIndex >= 0) nodes[nodes.length - 1].next = nodes[cycleIndex];\n  return nodes[0];\n}\n\nfunction hasCycle(head) {\n  // напиши решение, используя два указателя (slow/fast)\n}\n\nconsole.log(hasCycle(buildWithCycle([3, 2, 0, -4], 1)));\nconsole.log(hasCycle(buildWithCycle([1], -1)));\n",
+  "rubric": {
+    "mustHave": ["алгоритм Флойда (slow/fast указатели, tortoise and hare)", "O(1) доп. памяти без Set посещённых узлов", "корректно завершает цикл при отсутствии цикла (fast или fast.next === null)"],
+    "failIf": ["использует Set/Map для отслеживания посещённых узлов, когда требуется O(1) память", "бесконечный цикл из-за неверной проверки условия выхода"],
+    "edgeCases": ["пустой список", "список из одного узла без цикла", "список из одного узла, ссылающегося на себя", "цикл в начале списка"]
+  },
+  "teacherFocus": ["почему fast догоняет slow ровно внутри цикла", "разница в подходах O(1) память (два указателя) vs O(n) память (Set)", "тот же паттерн используется в Find the Duplicate Number / поиск начала цикла"],
+  "consoleEnabled": true
+}

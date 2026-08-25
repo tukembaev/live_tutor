@@ -1,0 +1,29 @@
+{
+  "id": "easy-js-compose-pipe",
+  "title": "Compose / Pipe",
+  "category": "easy",
+  "language": "js",
+  "pattern": "functional",
+  "statement": "Реализуй две функции:\n- `pipe(...fns)` — возвращает функцию, которая применяет переданные функции слева направо (результат первой передаётся во вторую и т.д.);\n- `compose(...fns)` — то же самое, но справа налево.\nОбе принимают начальное значение и возвращают финальный результат.",
+  "examples": [
+    {
+      "input": "const double = x => x * 2; const inc = x => x + 1;\npipe(double, inc)(3)",
+      "output": "7",
+      "explanation": "double(3) = 6, затем inc(6) = 7"
+    },
+    {
+      "input": "compose(double, inc)(3)",
+      "output": "8",
+      "explanation": "inc(3) = 4, затем double(4) = 8"
+    }
+  ],
+  "constraints": ["без внешних библиотек", "поддержать любое количество функций, включая 0 и 1"],
+  "starterCode": "function pipe(...fns) {\n  // напиши решение\n}\n\nfunction compose(...fns) {\n  // напиши решение\n}\n\nconst double = (x) => x * 2;\nconst inc = (x) => x + 1;\nconsole.log(pipe(double, inc)(3)); // 7\nconsole.log(compose(double, inc)(3)); // 8\n",
+  "rubric": {
+    "mustHave": ["pipe применяет функции в порядке слева направо через reduce", "compose применяет функции в порядке справа налево (reduceRight или reverse)", "результат каждой функции передаётся как единственный аргумент следующей"],
+    "failIf": ["pipe и compose делают одно и то же (не различают порядок применения)", "не работает при 0 или 1 функции в аргументах"],
+    "edgeCases": ["ноль функций (должна вернуться функция identity)", "одна функция", "функции, изменяющие тип значения (число → строка → число)"]
+  },
+  "teacherFocus": ["reduce/reduceRight как естественная реализация pipe/compose", "функциональная композиция — основа для многих утилит (redux middleware, connect в react-redux и т.д.)", "разница порядка выполнения — частый вопрос на собесе"],
+  "consoleEnabled": true
+}

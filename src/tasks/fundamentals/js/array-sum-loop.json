@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-array-sum-loop",
+  "title": "База: сумма массива циклом",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "array-methods",
+  "statement": "Напиши `sum(nums)` — сумму всех чисел массива.\nСделай это обычным циклом `for` по индексу (не `reduce`). Это разминка перед полифиллами map/filter/reduce и любым однопроходным алгоритмом.",
+  "examples": [
+    {
+      "input": "nums = [1, 2, 3, 4]",
+      "output": "10"
+    },
+    {
+      "input": "nums = []",
+      "output": "0"
+    }
+  ],
+  "constraints": ["использовать for с индексом", "пустой массив даёт 0"],
+  "starterCode": "function sum(nums) {\n  // напиши решение циклом for\n}\n\nconsole.log(sum([1, 2, 3, 4]));\nconsole.log(sum([]));\n",
+  "rubric": {
+    "mustHave": ["цикл for по индексам", "аккумулятор, который растёт на nums[i]", "пустой массив → 0"],
+    "failIf": ["использует reduce как единственное решение (цель — цикл)", "не обрабатывает пустой массив"],
+    "edgeCases": ["пустой массив", "отрицательные числа", "один элемент"]
+  },
+  "teacherFocus": ["acc + цикл = скелет reduce, two-sum, stock, prefix-sum", "индекс i понадобится, когда нужны позиции, а не только значения", "после этой задачи цикл не должен вызывать ступор"],
+  "consoleEnabled": true
+}

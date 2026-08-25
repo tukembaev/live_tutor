@@ -1,0 +1,27 @@
+{
+  "id": "medium-js-product-of-array-except-self",
+  "title": "Product of Array Except Self",
+  "category": "medium",
+  "language": "js",
+  "pattern": "prefix-sum",
+  "statement": "Дан массив целых чисел `nums`.\nВерни массив `answer`, где `answer[i]` — произведение всех элементов `nums`, кроме `nums[i]`.\nНельзя использовать деление. Реши за O(n) по времени.",
+  "examples": [
+    {
+      "input": "nums = [1,2,3,4]",
+      "output": "[24,12,8,6]"
+    },
+    {
+      "input": "nums = [-1,1,0,-3,3]",
+      "output": "[0,0,9,0,0]"
+    }
+  ],
+  "constraints": ["2 <= nums.length <= 10^5", "без оператора деления", "O(n) время"],
+  "starterCode": "function productExceptSelf(nums) {\n  // напиши решение\n}\n\nconsole.log(productExceptSelf([1, 2, 3, 4]));\n",
+  "rubric": {
+    "mustHave": ["два проходных массива: префиксные и постфиксные произведения (или один проход с накоплением)", "не использует деление", "O(n) время"],
+    "failIf": ["использует деление и не обрабатывает нули", "O(n^2) через пересчёт произведения на каждой итерации"],
+    "edgeCases": ["массив содержит один 0", "массив содержит несколько нулей", "отрицательные числа"]
+  },
+  "teacherFocus": ["prefix product слева и suffix product справа", "почему деление опасно из-за нулей", "можно сжать до O(1) доп. памяти, используя result массив под prefix"],
+  "consoleEnabled": true
+}

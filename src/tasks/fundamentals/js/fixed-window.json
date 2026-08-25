@@ -1,0 +1,28 @@
+{
+  "id": "fundamentals-js-fixed-window",
+  "title": "База: окно фиксированной длины",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "sliding-window",
+  "statement": "Дан массив чисел `nums` и число `k`.\nНайди максимальную сумму `k` подряд идущих элементов.\nСначала можно посчитать сумму первого окна, затем сдвигать: вычесть уходящий элемент, прибавить входящий — O(n), не O(n*k).\nЭто скелет max-avg-subarray; переменное окно (longest-substring) добавляет сжатие left.",
+  "examples": [
+    {
+      "input": "nums = [2, 1, 5, 1, 3, 2], k = 3",
+      "output": "9",
+      "explanation": "5+1+3 = 9"
+    },
+    {
+      "input": "nums = [1, 2], k = 2",
+      "output": "3"
+    }
+  ],
+  "constraints": ["1 <= k <= nums.length", "желательно O(n) после первого окна"],
+  "starterCode": "function maxSumOfK(nums, k) {\n  // напиши решение\n}\n\nconsole.log(maxSumOfK([2, 1, 5, 1, 3, 2], 3));\nconsole.log(maxSumOfK([1, 2, 3, 4], 1));\n",
+  "rubric": {
+    "mustHave": ["сумма первых k элементов как стартовое окно", "сдвиг: window += nums[i] - nums[i-k]", "хранит максимум среди окон"],
+    "failIf": ["для каждой позиции заново суммирует k элементов без нужды (O(nk)) как единственное решение без понимания окна"],
+    "edgeCases": ["k = 1 (просто max массива)", "k = длина массива", "отрицательные числа"]
+  },
+  "teacherFocus": ["окно = отрезок [left, right]; здесь длина всегда k, поэтому left = right - k + 1", "max-avg = эта сумма / k", "когда окно переменное, left двигается по условию (повтор символа, частота)"],
+  "consoleEnabled": true
+}

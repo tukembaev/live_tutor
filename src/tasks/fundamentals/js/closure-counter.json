@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-closure-counter",
+  "title": "База: счётчик на замыкании",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "closures",
+  "statement": "Напиши `makeCounter(start = 0)` — возвращает функцию, которая при каждом вызове увеличивает внутреннее число на 1 и возвращает новое значение.\nДва счётчика, созданные отдельно, не должны делить состояние.\nЗамыкание — основа debounce, throttle, memoize, curry и EventEmitter.",
+  "examples": [
+    {
+      "input": "const c = makeCounter(0); c(); c(); c();",
+      "output": "1, затем 2, затем 3"
+    },
+    {
+      "input": "два счётчика от 10 и от 0",
+      "output": "живут независимо"
+    }
+  ],
+  "constraints": ["состояние только в замыкании, не в глобальной переменной"],
+  "starterCode": "function makeCounter(start = 0) {\n  // напиши решение\n}\n\nconst a = makeCounter(0);\nconst b = makeCounter(10);\nconsole.log(a(), a(), a());\nconsole.log(b(), b());\nconsole.log(a());\n",
+  "rubric": {
+    "mustHave": ["локальная переменная count в makeCounter", "возвращённая функция читает и меняет count", "разные экземпляры независимы"],
+    "failIf": ["счётчик в глобальной переменной — все экземпляры делят одно число", "возвращает start каждый раз без инкремента"],
+    "edgeCases": ["start не 0", "много вызовов", "два экземпляра"]
+  },
+  "teacherFocus": ["внутренняя переменная живёт, пока жива возвращённая функция", "debounce хранит timerId так же, memoize хранит cache так же", "если это понятно — closures в medium перестают быть магией"],
+  "consoleEnabled": true
+}

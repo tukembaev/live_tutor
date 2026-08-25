@@ -1,0 +1,23 @@
+{
+  "id": "easy-ts-typed-group-by",
+  "title": "Типизированный groupBy",
+  "category": "easy",
+  "language": "ts",
+  "pattern": "generics",
+  "statement": "Напиши дженерик-функцию `groupBy<T>(items: T[], key: keyof T): Record<string, T[]>`.\nОна группирует элементы массива по значению поля `key` (приведённому к строке).",
+  "examples": [
+    {
+      "input": "items = [{type:'a',n:1},{type:'b',n:2},{type:'a',n:3}], key = 'type'",
+      "output": "{ a: [{type:'a',n:1},{type:'a',n:3}], b: [{type:'b',n:2}] }"
+    }
+  ],
+  "constraints": ["использовать generics", "не мутировать исходный массив"],
+  "starterCode": "function groupBy<T>(items: T[], key: keyof T): Record<string, T[]> {\n  // напиши решение\n}\n",
+  "rubric": {
+    "mustHave": ["дженерик T", "key: keyof T", "корректная группировка", "значения ключей через String(...)"],
+    "failIf": ["теряет элементы", "мутирует items"],
+    "edgeCases": ["пустой массив", "все с одним ключом", "числовые значения ключа"]
+  },
+  "teacherFocus": ["keyof T", "Record<string, T[]>", "зачем generics в утилитах"],
+  "consoleEnabled": false
+}

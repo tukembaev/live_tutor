@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-tree-dfs-values",
+  "title": "База: обход бинарного дерева",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "trees",
+  "statement": "Узел: `{ val, left, right }`. Напиши `preorder(root)` — массив значений: узел, потом левое поддерево, потом правое.\nБаза рекурсии: `root === null` → ничего не добавлять.\nЭто скелет invert, same-tree, max-depth, validate-bst и tree-to-list.",
+  "examples": [
+    {
+      "input": "    1\n   / \\\n  2   3",
+      "output": "[1, 2, 3]"
+    },
+    {
+      "input": "root = null",
+      "output": "[]"
+    }
+  ],
+  "constraints": ["рекурсия DFS", "null-дети не попадают в массив"],
+  "starterCode": "function TreeNode(val, left = null, right = null) {\n  this.val = val;\n  this.left = left;\n  this.right = right;\n}\n\nfunction preorder(root) {\n  // напиши решение\n}\n\nconst root = new TreeNode(1, new TreeNode(2), new TreeNode(3));\nconsole.log(preorder(root));\nconsole.log(preorder(null));\n",
+  "rubric": {
+    "mustHave": ["если root == null — выход", "сначала val, затем рекурсия left, затем right", "собирает значения в массив"],
+    "failIf": ["нет проверки null (падает на leaf.left)", "обходит только один уровень"],
+    "edgeCases": ["пустое дерево", "только корень", "нет левого или правого ребёнка"]
+  },
+  "teacherFocus": ["дерево = рекурсия на left и right", "max-depth = 1 + max(depth(left), depth(right))", "invert = swap left/right и рекурсия", "level-order уже не DFS, а очередь"],
+  "consoleEnabled": true
+}

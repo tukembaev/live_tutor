@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-merge-two-sorted-lists",
+  "title": "Merge Two Sorted Lists",
+  "category": "easy",
+  "language": "js",
+  "pattern": "linked-list",
+  "statement": "Даны головы двух отсортированных односвязных списков `list1` и `list2`.\nСлей их в один отсортированный список и верни голову результата.",
+  "examples": [
+    {
+      "input": "list1 = [1,2,4], list2 = [1,3,4]",
+      "output": "[1,1,2,3,4,4]"
+    },
+    {
+      "input": "list1 = [], list2 = []",
+      "output": "[]"
+    }
+  ],
+  "constraints": ["0 <= длина каждого списка <= 50", "оба списка отсортированы по неубыванию"],
+  "starterCode": "function ListNode(val, next = null) {\n  this.val = val;\n  this.next = next;\n}\n\nfunction arrayToList(arr) {\n  let head = null;\n  for (let i = arr.length - 1; i >= 0; i--) head = new ListNode(arr[i], head);\n  return head;\n}\n\nfunction listToArray(head) {\n  const res = [];\n  while (head) {\n    res.push(head.val);\n    head = head.next;\n  }\n  return res;\n}\n\nfunction mergeTwoLists(list1, list2) {\n  // напиши решение\n}\n\nconsole.log(listToArray(mergeTwoLists(arrayToList([1, 2, 4]), arrayToList([1, 3, 4]))));\n",
+  "rubric": {
+    "mustHave": ["использует dummy/fake head для упрощения сборки результата", "сравнивает узлы двух списков и продвигает нужный указатель", "дописывает остаток непустого списка в конце"],
+    "failIf": ["собирает значения в массив, сортирует и создаёт список заново (работает, но не по духу задачи — должно быть явно указано как less optimal)", "теряет узлы одного из списков"],
+    "edgeCases": ["один из списков пуст", "оба списка пусты", "списки разной длины", "списки с одинаковыми значениями"]
+  },
+  "teacherFocus": ["dummy node как приём для избежания спец-обработки первого узла", "почему сравнение val у текущих узлов двух списков — основа merge", "связь с merge-шагом в merge sort"],
+  "consoleEnabled": true
+}

@@ -1,0 +1,31 @@
+{
+  "id": "easy-js-map-filter-reduce-polyfill",
+  "title": "Полифиллы map / filter / reduce",
+  "category": "easy",
+  "language": "js",
+  "pattern": "array-methods",
+  "statement": "Реализуй на `Array.prototype` свои версии `myMap`, `myFilter`, `myReduce`, повторяющие поведение встроенных методов массива:\n- `myMap(callback)` — новый массив с результатом применения callback к каждому элементу;\n- `myFilter(callback)` — новый массив из элементов, для которых callback вернул truthy;\n- `myReduce(callback, initialValue)` — сворачивает массив в одно значение, начиная с `initialValue` (если не передан — используется первый элемент массива как начальный аккумулятор).\ncallback должен получать `(element, index, array)`.",
+  "examples": [
+    {
+      "input": "[1,2,3].myMap(x => x * 2)",
+      "output": "[2,4,6]"
+    },
+    {
+      "input": "[1,2,3,4].myFilter(x => x % 2 === 0)",
+      "output": "[2,4]"
+    },
+    {
+      "input": "[1,2,3].myReduce((acc, x) => acc + x, 0)",
+      "output": "6"
+    }
+  ],
+  "constraints": ["не использовать встроенные map/filter/reduce внутри реализации", "callback принимает (element, index, array)"],
+  "starterCode": "Array.prototype.myMap = function (callback) {\n  // напиши решение\n};\n\nArray.prototype.myFilter = function (callback) {\n  // напиши решение\n};\n\nArray.prototype.myReduce = function (callback, initialValue) {\n  // напиши решение\n};\n\nconsole.log([1, 2, 3].myMap((x) => x * 2));\nconsole.log([1, 2, 3, 4].myFilter((x) => x % 2 === 0));\nconsole.log([1, 2, 3].myReduce((acc, x) => acc + x, 0));\nconsole.log([1, 2, 3].myReduce((acc, x) => acc + x)); // initialValue не передан\n",
+  "rubric": {
+    "mustHave": ["все три реализованы через обычный for/while (без использования встроенных map/filter/reduce)", "callback вызывается с (element, index, array)", "myReduce корректно работает без initialValue, используя первый элемент как старт и начиная перебор со второго индекса"],
+    "failIf": ["внутри используется встроенный метод, который реализуется (например myMap вызывает this.map)", "myReduce не обрабатывает случай отсутствия initialValue"],
+    "edgeCases": ["пустой массив (myReduce без initialValue на пустом массиве должен вести себя как оригинал — бросать ошибку или это стоит обсудить)", "массив из одного элемента", "callback, возвращающий falsy для myFilter"]
+  },
+  "teacherFocus": ["понимание сигнатуры callback (element, index, array) — то, что часто забывают", "myReduce без initialValue — важный edge case, который проверяют на собесе", "цель задачи — показать, что фундаментальные методы массивов не магия, а обычные циклы"],
+  "consoleEnabled": true
+}

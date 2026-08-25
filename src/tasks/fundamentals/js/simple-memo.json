@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-simple-memo",
+  "title": "База: кэш по аргументу",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "closures",
+  "statement": "Напиши `memoizeOne(fn)` для функции **одного** аргумента-примитива (число/строка).\nОбёртка хранит объект `cache`: если ключ уже есть — верни из кэша, не вызывая `fn`. Иначе вычисли, запиши, верни.\nПолный memoize в medium добавляет несколько аргументов и JSON.stringify/ключ-кортеж.",
+  "examples": [
+    {
+      "input": "const f = memoizeOne((n) => { calls++; return n * n; }); f(4); f(4); f(5);",
+      "output": "16, 16, 25; calls === 2"
+    }
+  ],
+  "constraints": ["кэш в замыкании", "ключ — сам аргумент"],
+  "starterCode": "function memoizeOne(fn) {\n  // напиши решение\n}\n\nlet calls = 0;\nconst square = memoizeOne((n) => {\n  calls += 1;\n  return n * n;\n});\nconsole.log(square(4), square(4), square(5), calls);\n",
+  "rubric": {
+    "mustHave": ["объект cache в замыкании", "при cache[arg] возвращает сохранённое", "при промахе вызывает fn и пишет в cache"],
+    "failIf": ["каждый раз вызывает fn", "кэш снаружи функции (глобальный)"],
+    "edgeCases": ["аргумент 0 (валидный ключ)", "два разных аргумента", "повтор после другого ключа"]
+  },
+  "teacherFocus": ["cache — тот же Map, что в two-sum, только значения это результаты fn", "once = memoize на «любой вызов без ключа»", "curry копит args, memoize копит args → result"],
+  "consoleEnabled": true
+}

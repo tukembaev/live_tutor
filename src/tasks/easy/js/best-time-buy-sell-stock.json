@@ -1,0 +1,29 @@
+{
+  "id": "easy-js-best-time-buy-sell-stock",
+  "title": "Best Time to Buy and Sell Stock",
+  "category": "easy",
+  "language": "js",
+  "pattern": "sliding-window",
+  "statement": "Дан массив `prices`, где `prices[i]` — цена акции в день `i`.\nНужно выбрать один день для покупки и другой (позже) день для продажи, чтобы максимизировать прибыль.\nВерни максимальную прибыль. Если прибыль невозможна — верни `0`.",
+  "examples": [
+    {
+      "input": "prices = [7,1,5,3,6,4]",
+      "output": "5",
+      "explanation": "купить в день 1 (цена 1), продать в день 4 (цена 6), прибыль 5"
+    },
+    {
+      "input": "prices = [7,6,4,3,1]",
+      "output": "0",
+      "explanation": "цены только падают, сделки не выгодны"
+    }
+  ],
+  "constraints": ["1 <= prices.length <= 10^5", "0 <= prices[i] <= 10^4"],
+  "starterCode": "function maxProfit(prices) {\n  // напиши решение\n}\n\nconsole.log(maxProfit([7, 1, 5, 3, 6, 4]));\n",
+  "rubric": {
+    "mustHave": ["один проход O(n)", "отслеживает минимальную цену покупки слева", "обновляет максимум прибыли на каждом шаге"],
+    "failIf": ["перебор всех пар O(n^2) без необходимости", "продажа раньше покупки"],
+    "edgeCases": ["массив из одного элемента", "цены монотонно убывают", "цены монотонно растут"]
+  },
+  "teacherFocus": ["один проход вместо перебора пар", "храним running minimum", "это частный случай Kadane"],
+  "consoleEnabled": true
+}

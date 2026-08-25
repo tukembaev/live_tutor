@@ -1,0 +1,31 @@
+{
+  "id": "medium-js-promise-race-any-allsettled-polyfill",
+  "title": "Полифиллы Promise.race / Promise.any / Promise.allSettled",
+  "category": "medium",
+  "language": "js",
+  "pattern": "promises",
+  "statement": "Реализуй три функции без использования встроенных аналогов:\n- `promiseRace(promises)` — резолвится/реджектится с результатом того промиса, который завершился первым (успешно или с ошибкой);\n- `promiseAny(promises)` — резолвится значением первого успешно выполненного промиса; если все промисы реджектнулись — реджектится с массивом всех ошибок;\n- `promiseAllSettled(promises)` — всегда резолвится массивом объектов `{ status: 'fulfilled', value }` или `{ status: 'rejected', reason }` для каждого промиса, в исходном порядке.",
+  "examples": [
+    {
+      "input": "promiseRace([delay(100, 'slow'), delay(10, 'fast')])",
+      "output": "Promise<'fast'>"
+    },
+    {
+      "input": "promiseAny([Promise.reject('a'), Promise.resolve('b')])",
+      "output": "Promise<'b'>"
+    },
+    {
+      "input": "promiseAllSettled([Promise.resolve(1), Promise.reject('e')])",
+      "output": "[{status:'fulfilled',value:1},{status:'rejected',reason:'e'}]"
+    }
+  ],
+  "constraints": ["не использовать встроенные Promise.race/any/allSettled", "allSettled никогда не реджектится сама"],
+  "starterCode": "function promiseRace(promises) {\n  // напиши решение\n}\n\nfunction promiseAny(promises) {\n  // напиши решение\n}\n\nfunction promiseAllSettled(promises) {\n  // напиши решение\n}\n\nconst delay = (ms, value) => new Promise((res) => setTimeout(() => res(value), ms));\n\npromiseRace([delay(100, 'slow'), delay(10, 'fast')]).then((v) => console.log('race:', v));\npromiseAny([Promise.reject('a'), delay(10, 'b')]).then((v) => console.log('any:', v));\npromiseAllSettled([Promise.resolve(1), Promise.reject('e')]).then((v) => console.log('allSettled:', v));\n",
+  "rubric": {
+    "mustHave": ["race резолвится/реджектится по первому завершившемуся промису независимо от исхода", "any резолвится первым успешным, а при всех reject возвращает AggregateError-подобный массив ошибок", "allSettled собирает статус каждого промиса и никогда не падает в reject", "allSettled сохраняет порядок результатов, соответствующий исходному массиву"],
+    "failIf": ["allSettled реджектится, если один из промисов упал", "any резолвится с ошибкой вместо ожидания следующего успешного промиса", "race не реагирует на reject (реагирует только на resolve)"],
+    "edgeCases": ["пустой массив промисов", "все промисы реджектятся (для any и race)", "все промисы резолвятся одновременно", "смешанные промисы и обычные значения"]
+  },
+  "teacherFocus": ["race — просто первый settle любого типа, any — первый успешный settle, allSettled — ждёт вообще всех", "для any нужно считать количество reject и решать финальный reject только когда все упали", "разница между этими тремя — частый теоретический вопрос на собесе"],
+  "consoleEnabled": true
+}

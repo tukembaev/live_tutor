@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-most-frequent-char",
+  "title": "Самый частый символ и сортировка по частоте",
+  "category": "easy",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Реализуй две функции для строки `s` (пробелы и регистр учитывать как есть):\n- `mostFrequentChar(s)` — символ с максимальной частотой. При ничьей верни тот, что встречается в строке **раньше**;\n- `charsByFrequency(s)` — массив уникальных символов, отсортированных по убыванию частоты; при равенстве частоты — по порядку первого появления.",
+  "examples": [
+    {
+      "input": "s = 'ababb'",
+      "output": "mostFrequentChar → 'b'; charsByFrequency → ['b', 'a']"
+    },
+    {
+      "input": "s = 'xyz'",
+      "output": "mostFrequentChar → 'x'; charsByFrequency → ['x', 'y', 'z']"
+    }
+  ],
+  "constraints": ["один проход для подсчёта частот", "не сортировать всю исходную строку как набор символов с дубликатами — сортируй уникальные ключи"],
+  "starterCode": "function mostFrequentChar(s) {\n  // напиши решение\n}\n\nfunction charsByFrequency(s) {\n  // напиши решение\n}\n\nconsole.log(mostFrequentChar('ababb'));\nconsole.log(charsByFrequency('ababb'));\nconsole.log(mostFrequentChar('xyz'));\n",
+  "rubric": {
+    "mustHave": ["объект/Map частот", "mostFrequentChar выбирает max и при равенстве более ранний символ", "charsByFrequency сортирует ключи по частоте desc"],
+    "failIf": ["игнорирует ничью и берёт произвольный символ", "ломается на пустой строке (лучше вернуть '' и [])"],
+    "edgeCases": ["пустая строка", "все символы одинаковые", "все частоты = 1", "пробел — тоже символ"]
+  },
+  "teacherFocus": ["частотный словарь — база для valid-anagram, group-anagrams, top-k-frequent", "ничья по первому появлению: запоминай index первого вхождения", "top-k — это эта же задача плюс отбор k элементов"],
+  "consoleEnabled": true
+}

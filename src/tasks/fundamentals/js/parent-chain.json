@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-parent-chain",
+  "title": "База: путь к корню по parent",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "trees",
+  "statement": "У узла есть `id` и `parent` (или `null` у корня).\nНапиши `pathToRoot(node)` — массив id от узла вверх до корня включительно.\nНапиши `isAncestor(a, b)` — true, если `a` лежит на пути от `b` к корню (включая `a === b`).\nЭто половина lowest-common-ancestor: LCA = первый общий узел двух путей.",
+  "examples": [
+    {
+      "input": "root-a-a1, pathToRoot(a1)",
+      "output": "['a1', 'a', 'root']"
+    },
+    {
+      "input": "isAncestor(a, a1)",
+      "output": "true"
+    }
+  ],
+  "constraints": ["цикл while (node) { ... node = node.parent }", "сравнение узлов по ссылке для isAncestor"],
+  "starterCode": "function createNode(id, parent = null) {\n  const node = { id, parent };\n  return node;\n}\n\nfunction pathToRoot(node) {\n  // напиши решение\n}\n\nfunction isAncestor(a, b) {\n  // напиши решение\n}\n\nconst root = createNode('root');\nconst a = createNode('a', root);\nconst a1 = createNode('a1', a);\nconst b = createNode('b', root);\n\nconsole.log(pathToRoot(a1));\nconsole.log(isAncestor(a, a1));\nconsole.log(isAncestor(b, a1));\n",
+  "rubric": {
+    "mustHave": ["поднимается по parent до null", "path включает сам узел и корень", "isAncestor проверяет цепочку b, не сравнивает только прямого родителя"],
+    "failIf": ["бесконечный цикл если забыть node = node.parent", "isAncestor смотрит только parent один шаг"],
+    "edgeCases": ["узел сам себе предок", "корень", "разные ветки"]
+  },
+  "teacherFocus": ["цепочка parent = односвязный список вверх", "LCA: Set(pathToRoot(A)) и идти pathToRoot(B) пока не hit", "list-to-tree строит parent/children в другую сторону"],
+  "consoleEnabled": true
+}

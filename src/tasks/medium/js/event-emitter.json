@@ -1,0 +1,27 @@
+{
+  "id": "medium-js-event-emitter",
+  "title": "EventEmitter (on/off/emit/once)",
+  "category": "medium",
+  "language": "js",
+  "pattern": "design",
+  "statement": "Реализуй класс `EventEmitter` с методами:\n- `on(event, listener)` — подписаться на событие, вернуть функцию отписки;\n- `off(event, listener)` — отписаться от события;\n- `emit(event, ...args)` — вызвать всех слушателей события с переданными аргументами;\n- `once(event, listener)` — подписаться на событие, но слушатель сработает только один раз.",
+  "examples": [
+    {
+      "input": "const ee = new EventEmitter();\nee.on('msg', (text) => console.log('got:', text));\nee.emit('msg', 'hello');",
+      "output": "выведет 'got: hello'"
+    },
+    {
+      "input": "ee.once('once-event', fn); ee.emit('once-event'); ee.emit('once-event');",
+      "output": "fn вызывается только при первом emit"
+    }
+  ],
+  "constraints": ["поддержать несколько слушателей на одно событие", "поддержать события без слушателей (emit не должен падать)"],
+  "starterCode": "class EventEmitter {\n  constructor() {\n    // напиши решение\n  }\n\n  on(event, listener) {\n    // напиши решение, верни функцию отписки\n  }\n\n  off(event, listener) {\n    // напиши решение\n  }\n\n  emit(event, ...args) {\n    // напиши решение\n  }\n\n  once(event, listener) {\n    // напиши решение\n  }\n}\n\nconst ee = new EventEmitter();\nconst unsubscribe = ee.on('msg', (text) => console.log('got:', text));\nee.emit('msg', 'hello');\nunsubscribe();\nee.emit('msg', 'ignored');\n\nlet onceCalls = 0;\nee.once('ping', () => onceCalls++);\nee.emit('ping');\nee.emit('ping');\nconsole.log('onceCalls:', onceCalls); // 1\n",
+  "rubric": {
+    "mustHave": ["хранит слушателей в Map/объекте event → массив listener", "emit вызывает все текущие слушатели события с переданными args", "on возвращает функцию отписки, off удаляет конкретный listener", "once оборачивает listener так, чтобы он сам отписался после первого вызова"],
+    "failIf": ["emit на событие без слушателей выбрасывает ошибку", "off удаляет всех слушателей события вместо конкретного", "once вызывается более одного раза"],
+    "edgeCases": ["emit без подписчиков", "несколько слушателей одного события", "off слушателя, которого не было", "once вместе с обычным on на одно событие"]
+  },
+  "teacherFocus": ["Map<event, listener[]> как основа паб-саб паттерна", "once через обёртку, которая сама себя отписывает", "этот паттерн лежит в основе Node.js EventEmitter, DOM addEventListener, кастомных стейт-менеджеров"],
+  "consoleEnabled": true
+}

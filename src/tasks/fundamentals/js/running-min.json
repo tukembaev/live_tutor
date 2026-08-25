@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-running-min",
+  "title": "База: минимум на префиксе",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "array-methods",
+  "statement": "Идёшь по массиву слева направо и держишь `minSoFar` — минимальное значение **уже увиденных** элементов.\nНапиши `minOnPrefix(nums)` — массив той же длины: в позиции `i` лежит минимум среди `nums[0..i]`.\nЭто скелет best-time-to-buy-sell-stock: там minSoFar = цена покупки, а прибыль = цена_сегодня − minSoFar.",
+  "examples": [
+    {
+      "input": "nums = [7, 1, 5, 3, 6]",
+      "output": "[7, 1, 1, 1, 1]"
+    },
+    {
+      "input": "nums = [3, 2, 4]",
+      "output": "[3, 2, 2]"
+    }
+  ],
+  "constraints": ["один проход", "nums.length >= 1"],
+  "starterCode": "function minOnPrefix(nums) {\n  // напиши решение\n}\n\nconsole.log(minOnPrefix([7, 1, 5, 3, 6]));\nconsole.log(minOnPrefix([3, 2, 4]));\n",
+  "rubric": {
+    "mustHave": ["переменная minSoFar обновляется Math.min на каждом шаге", "в ответ пишется текущий минимум, не глобальный минимум всего массива заранее"],
+    "failIf": ["для каждого i заново ищет min в nums.slice(0, i+1) без нужды как единственную идею"],
+    "edgeCases": ["массив из одного элемента", "строго убывающий", "строго возрастающий"]
+  },
+  "teacherFocus": ["running min/max — однопроходные задачи без второй петли", "stock: maxProfit = max(price - minSoFar)", "container-with-most-water тоже про экстремумы, но с двух концов"],
+  "consoleEnabled": true
+}

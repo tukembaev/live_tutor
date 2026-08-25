@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-linked-list-values",
+  "title": "База: обход связного списка",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "linked-list",
+  "statement": "Узел: `{ val, next }`. Напиши `listValues(head)` — массив значений от головы до хвоста.\nПотом `listLength(head)` — число узлов. Цикл `while (node) { ... node = node.next }`.\nБез этого reverse-linked-list, cycle и merge читаются как китайский.",
+  "examples": [
+    {
+      "input": "список 1 → 2 → 3",
+      "output": "values [1, 2, 3], length 3"
+    },
+    {
+      "input": "head = null",
+      "output": "[], 0"
+    }
+  ],
+  "constraints": ["не менять next", "O(n) один проход для каждой функции (можно два прохода)"],
+  "starterCode": "function ListNode(val, next = null) {\n  this.val = val;\n  this.next = next;\n}\n\nfunction arrayToList(arr) {\n  let head = null;\n  for (let i = arr.length - 1; i >= 0; i--) head = new ListNode(arr[i], head);\n  return head;\n}\n\nfunction listValues(head) {\n  // напиши решение\n}\n\nfunction listLength(head) {\n  // напиши решение\n}\n\nconst head = arrayToList([1, 2, 3]);\nconsole.log(listValues(head));\nconsole.log(listLength(head));\nconsole.log(listValues(null));\n",
+  "rubric": {
+    "mustHave": ["указатель node = head, пока node не null", "читает val, затем node = node.next", "null → пустой массив и длина 0"],
+    "failIf": ["обращается к node.next.val без проверки и падает на хвосте"],
+    "edgeCases": ["пустой список", "один узел", "не мутирует список"]
+  },
+  "teacherFocus": ["указатель на текущий узел — как индекс i в массиве", "reverse: три указателя prev/curr/next", "cycle: два указателя slow/fast или Set узлов"],
+  "consoleEnabled": true
+}

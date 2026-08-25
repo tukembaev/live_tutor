@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-flatten-array",
+  "title": "Flatten Array (свой Array.flat)",
+  "category": "easy",
+  "language": "js",
+  "pattern": "recursion",
+  "statement": "Реализуй функцию `flatten(arr, depth = Infinity)`, повторяющую поведение `Array.prototype.flat` без использования встроенного `flat`.\nОна должна разворачивать вложенные массивы на глубину `depth`.",
+  "examples": [
+    {
+      "input": "flatten([1, [2, 3], [4, [5, 6]]])",
+      "output": "[1, 2, 3, 4, 5, 6]"
+    },
+    {
+      "input": "flatten([1, [2, [3, [4]]]], 1)",
+      "output": "[1, 2, [3, [4]]]"
+    }
+  ],
+  "constraints": ["без использования Array.prototype.flat/flatMap", "поддержать параметр depth"],
+  "starterCode": "function flatten(arr, depth = Infinity) {\n  // напиши решение\n}\n\nconsole.log(flatten([1, [2, 3], [4, [5, 6]]]));\nconsole.log(flatten([1, [2, [3, [4]]]], 1));\n",
+  "rubric": {
+    "mustHave": ["рекурсивно обходит массив, уменьшая depth при входе во вложенный массив", "останавливает разворачивание, когда depth достигает 0", "не мутирует исходный массив"],
+    "failIf": ["использует встроенный flat/flatMap", "игнорирует параметр depth и всегда разворачивает полностью"],
+    "edgeCases": ["уже плоский массив", "глубоко вложенный массив (depth = Infinity)", "depth = 0 (без изменений)", "пустой массив, пустые вложенные массивы"]
+  },
+  "teacherFocus": ["рекурсия + reduce/concat как классическая реализация flatten", "передача depth - 1 при рекурсивном вызове", "итеративный вариант через стек как альтернатива рекурсии для очень глубоких массивов"],
+  "consoleEnabled": true
+}

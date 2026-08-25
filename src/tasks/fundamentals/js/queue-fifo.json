@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-queue-fifo",
+  "title": "База: очередь FIFO",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "graph-bfs-dfs",
+  "statement": "Очередь: первый пришёл — первый ушёл. В массиве это `push` в конец и `shift` с начала.\nДан список друзей: `graph` — объект `имя → массив соседей`. Напиши `bfsOrder(graph, start)` — порядок обхода в ширину от `start` (каждый узел один раз).\nЭто скелет binary-tree-level-order и number-of-islands.",
+  "examples": [
+    {
+      "input": "graph = { A: ['B', 'C'], B: ['D'], C: [], D: [] }, start = 'A'",
+      "output": "['A', 'B', 'C', 'D']"
+    }
+  ],
+  "constraints": ["очередь + Set visited", "не заходить в узел повторно"],
+  "starterCode": "function bfsOrder(graph, start) {\n  // queue = [start], visited = new Set()\n}\n\nconst graph = {\n  A: ['B', 'C'],\n  B: ['D'],\n  C: [],\n  D: [],\n};\nconsole.log(bfsOrder(graph, 'A'));\n",
+  "rubric": {
+    "mustHave": ["очередь, пока не пуста: достаём узел, кладём не посещённых соседей", "Set visited чтобы не зациклиться", "порядок: уровень за уровнем"],
+    "failIf": ["рекурсивный DFS вместо очереди", "нет visited — бесконечный цикл на обратных рёбрах"],
+    "edgeCases": ["старт без соседей", "узел ссылается на start обратно", "изолированные вершины не из start не входят в ответ"]
+  },
+  "teacherFocus": ["BFS = очередь, DFS = стек/рекурсия", "level-order: та же очередь, но узлы дерева left/right", "islands: очередь клеток (r,c) вместо имён"],
+  "consoleEnabled": true
+}

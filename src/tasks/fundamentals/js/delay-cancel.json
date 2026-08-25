@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-delay-cancel",
+  "title": "База: таймер и отмена",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "closures",
+  "statement": "Напиши `schedule(fn, delay)` — возвращает `{ cancel }`. Через `delay` мс вызывается `fn`, если не вызвали `cancel()` раньше.\nВнутри: `setTimeout` + `clearTimeout` в замыкании.\nЕсли понял отмену таймера — debounce это «на каждый вызов cancel предыдущий и schedule заново».",
+  "examples": [
+    {
+      "input": "schedule(log, 50) без cancel",
+      "output": "fn вызовется ~через 50мс"
+    },
+    {
+      "input": "сразу cancel()",
+      "output": "fn не вызовется"
+    }
+  ],
+  "constraints": ["хранить id таймера в замыкании", "cancel безопасен при повторном вызове"],
+  "starterCode": "function schedule(fn, delay) {\n  // верни { cancel }\n}\n\nconst a = schedule(() => console.log('A should print'), 40);\nconst b = schedule(() => console.log('B should NOT print'), 40);\nb.cancel();\n",
+  "rubric": {
+    "mustHave": ["setTimeout сохраняет id", "cancel делает clearTimeout", "после cancel fn не вызывается"],
+    "failIf": ["cancel не очищает таймер", "fn вызывается синхронно"],
+    "edgeCases": ["двойной cancel", "delay = 0", "cancel после того как fn уже сработал — не должен падать"]
+  },
+  "teacherFocus": ["timerId в замыкании = тот же слот, что в debounce", "throttle вместо отмены ставит флаг «подождать limit мс»", "retry использует setTimeout не для отмены, а для паузы между попытками"],
+  "consoleEnabled": true
+}

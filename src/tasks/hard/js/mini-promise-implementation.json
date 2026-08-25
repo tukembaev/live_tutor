@@ -1,0 +1,27 @@
+{
+  "id": "hard-js-mini-promise-implementation",
+  "title": "Мини-реализация Promise (упрощённый Promise/A+)",
+  "category": "hard",
+  "language": "js",
+  "pattern": "promises",
+  "statement": "Реализуй класс `MyPromise`, повторяющий базовое поведение `Promise` (упрощённо, без полного соответствия спецификации Promise/A+):\n- конструктор принимает `executor(resolve, reject)`, выполняющийся синхронно;\n- `.then(onFulfilled, onRejected)` возвращает новый `MyPromise` и поддерживает цепочки;\n- обработчики `.then` должны вызываться асинхронно (например через `queueMicrotask` или `setTimeout`), даже если промис уже resolved;\n- поддержать состояния `pending` → `fulfilled`/`rejected`, причём состояние должно меняться только один раз.",
+  "examples": [
+    {
+      "input": "new MyPromise((resolve) => resolve(1)).then((v) => v + 1).then((v) => console.log(v))",
+      "output": "2 (выведется асинхронно, после текущего синхронного кода)"
+    },
+    {
+      "input": "new MyPromise((_, reject) => reject('err')).then(null, (e) => console.log('caught:', e))",
+      "output": "\"caught: err\""
+    }
+  ],
+  "constraints": ["не наследоваться от встроенного Promise и не делегировать ему логику", "обработчики .then вызываются асинхронно"],
+  "starterCode": "class MyPromise {\n  constructor(executor) {\n    // напиши решение: состояние, value, очереди callback'ов\n  }\n\n  then(onFulfilled, onRejected) {\n    // напиши решение, вернуть новый MyPromise\n  }\n}\n\nnew MyPromise((resolve) => {\n  setTimeout(() => resolve(42), 10);\n})\n  .then((v) => v + 1)\n  .then((v) => console.log('result:', v));\n\nnew MyPromise((_, reject) => reject('boom')).then(null, (err) => console.log('caught:', err));\n",
+  "rubric": {
+    "mustHave": ["состояние меняется только один раз (pending → fulfilled или pending → rejected, повторные resolve/reject игнорируются)", "если промис ещё pending в момент вызова .then, обработчики сохраняются и вызываются при смене состояния", "если промис уже settled, .then всё равно вызывает обработчик асинхронно (не синхронно в том же тике)", "then возвращает новый MyPromise для поддержки цепочек, передавая результат/ошибку дальше"],
+    "failIf": ["обработчики .then вызываются синхронно сразу внутри then()", "повторный вызов resolve/reject меняет уже установленное значение", "цепочка .then().then() не работает (второй then не получает результат первого)"],
+    "edgeCases": ["resolve вызывается асинхронно (внутри setTimeout)", "несколько .then на одном промисе", "reject без обработчика ошибки в текущем .then (ошибка должна пробрасываться дальше по цепочке)", "resolve вызывается более одного раза"]
+  },
+  "teacherFocus": ["очередь callback'ов для pending состояния — ключевая структура данных", "почему асинхронность обязательна даже для уже settled промиса (микротаски/макротаски, порядок выполнения)", "это сложная, но очень показательная задача — часто спрашивают на senior-позициях, чтобы проверить понимание event loop"],
+  "consoleEnabled": true
+}

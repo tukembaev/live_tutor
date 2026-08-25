@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-map-index",
+  "title": "База: Map «значение → индекс»",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Напиши `indexMap(nums)` — объект или `Map`, где ключ это число из массива, значение — **последний** индекс, где оно встретилось.\nЗатем `findIndexOf(nums, target)` должно вернуть индекс `target` за O(1) после построения карты (или -1).\nЭто прямой скелет Two Sum: там вместо «индекс себя» хранят индекс complement.",
+  "examples": [
+    {
+      "input": "nums = [10, 20, 10], target = 10",
+      "output": "indexMap → {10: 2, 20: 1}; findIndexOf → 2"
+    }
+  ],
+  "constraints": ["один проход для построения карты", "при дубликатах в карте последний индекс"],
+  "starterCode": "function indexMap(nums) {\n  // напиши решение, можно вернуть обычный объект\n}\n\nfunction findIndexOf(nums, target) {\n  // построй карту и верни индекс target или -1\n}\n\nconsole.log(indexMap([10, 20, 10]));\nconsole.log(findIndexOf([10, 20, 10], 10));\nconsole.log(findIndexOf([10, 20, 10], 7));\n",
+  "rubric": {
+    "mustHave": ["кладёт nums[i] → i в объект/Map", "при повторе ключа индекс перезаписывается", "findIndexOf использует карту, а не повторный indexOf как основную идею"],
+    "failIf": ["каждый раз ищет target полным сканом без карты"],
+    "edgeCases": ["пустой массив", "target нет", "дубликаты"]
+  },
+  "teacherFocus": ["значение как ключ, индекс как данные — сердце two-sum и two-sum-ii", "в Two Sum во время одного прохода спрашивают: map.has(target - nums[i])", "после этой задачи hash-map перестаёт быть абстракцией"],
+  "consoleEnabled": true
+}

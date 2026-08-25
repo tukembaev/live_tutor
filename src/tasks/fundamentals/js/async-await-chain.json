@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-async-await-chain",
+  "title": "База: await по очереди",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "promises",
+  "statement": "Даны три функции `step1`, `step2`, `step3`, каждая возвращает промис с числом.\nНапиши `runSteps()`: дождись первой, передай результат во вторую, затем в третью, верни финал.\nИспользуй `async/await` и `try/catch` (при ошибке верни строку `'error:' + message`).\nЭто упрощённый async pipeline.",
+  "examples": [
+    {
+      "input": "step1 → 2, step2(x) → x+3, step3(x) → x*2",
+      "output": "10"
+    }
+  ],
+  "constraints": ["не запускать шаги параллельно", "поймать reject через try/catch"],
+  "starterCode": "function step1() {\n  return Promise.resolve(2);\n}\nfunction step2(x) {\n  return Promise.resolve(x + 3);\n}\nfunction step3(x) {\n  return Promise.resolve(x * 2);\n}\n\nasync function runSteps() {\n  // напиши решение\n}\n\nrunSteps().then((v) => console.log(v));\n",
+  "rubric": {
+    "mustHave": ["async функция с тремя await подряд", "результат предыдущего шага — аргумент следующего", "try/catch вокруг цепочки"],
+    "failIf": ["Promise.all трёх шагов (шаги зависят друг от друга)", "забывает return финального значения"],
+    "edgeCases": ["если заменить step2 на reject — должен поймать и вернуть 'error:...'"]
+  },
+  "teacherFocus": ["await в цикле/последовательно = pipeline", "Promise.all — когда шаги независимы", "retry = цикл await + catch + delay"],
+  "consoleEnabled": true
+}

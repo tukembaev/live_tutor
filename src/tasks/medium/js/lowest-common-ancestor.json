@@ -1,0 +1,28 @@
+{
+  "id": "medium-js-lowest-common-ancestor",
+  "title": "Ближайший общий предок узлов",
+  "category": "medium",
+  "language": "js",
+  "pattern": "trees",
+  "statement": "Даны два узла `nodeA` и `nodeB`. У каждого узла есть ссылка `parent` на родителя (как у DOM-элемента `parentNode`) и поле `id`.\nНайди ближайший общий родительский узел. Если общего предка нет — верни `null`.\nСам узел считается предком себя: если один узел лежит на пути другого, ответ — верхний из них.\nВ браузере это `lowestCommonAncestor` для двух HTMLElement. Здесь моделируем узлы объектами, потому что в консоли нет DOM.",
+  "examples": [
+    {
+      "input": "дерево root-A-B, nodeA=B, nodeB=A",
+      "output": "узел A",
+      "explanation": "A — родитель B, значит LCA = A."
+    },
+    {
+      "input": "root → (L, R), nodeA=L, nodeB=R",
+      "output": "root"
+    }
+  ],
+  "constraints": ["O(h) по высоте, без обхода всего дерева", "сравнение узлов по ссылке, не по id"],
+  "starterCode": "function createNode(id, parent = null) {\n  const node = { id, parent, children: [] };\n  if (parent) parent.children.push(node);\n  return node;\n}\n\nfunction lowestCommonAncestor(nodeA, nodeB) {\n  // напиши решение\n}\n\nconst root = createNode('root');\nconst a = createNode('a', root);\nconst b = createNode('b', root);\nconst a1 = createNode('a1', a);\nconst a2 = createNode('a2', a);\n\nconsole.log(lowestCommonAncestor(a1, a2)?.id); // a\nconsole.log(lowestCommonAncestor(a1, b)?.id); // root\nconsole.log(lowestCommonAncestor(a, a1)?.id); // a\n",
+  "rubric": {
+    "mustHave": ["собирает предков одного узла в Set (включая сам узел)", "поднимается по parent второго узла, пока не найдёт узел из Set", "возвращает null если пути не пересеклись"],
+    "failIf": ["сравнивает только прямых родителей, не поднимаясь выше", "ищет по id строкой вместо ссылки на объект", "не считает узел предком самого себя"],
+    "edgeCases": ["nodeA === nodeB", "один узел — предок другого", "узлы из разных деревьев", "узел без parent (корень)"]
+  },
+  "teacherFocus": ["Set предков + подъём по parent — O(h), тот же приём что linked-list cycle «посещённые узлы»", "альтернатива: выровнять глубины и идти синхронно вверх", "в DOM это document.commonAncestor или ручной parentElement"],
+  "consoleEnabled": true
+}

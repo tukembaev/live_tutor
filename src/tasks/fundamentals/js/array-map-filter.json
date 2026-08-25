@@ -1,0 +1,29 @@
+{
+  "id": "fundamentals-js-array-map-filter",
+  "title": "Map и Filter",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "array-methods",
+  "statement": "Напиши функцию `processNumbers(nums)`, которая:\n1) оставляет только чётные числа;\n2) удваивает каждое оставшееся число;\n3) возвращает новый массив.\nИсходный массив мутировать нельзя.",
+  "examples": [
+    {
+      "input": "nums = [1, 2, 3, 4]",
+      "output": "[4, 8]",
+      "explanation": "Чётные: 2 и 4 → удвоенные 4 и 8"
+    },
+    {
+      "input": "nums = [5, 7, 9]",
+      "output": "[]",
+      "explanation": "Чётных нет"
+    }
+  ],
+  "constraints": ["0 <= nums.length <= 1000", "элементы — целые числа"],
+  "starterCode": "function processNumbers(nums) {\n  // напиши решение\n}\n\nconsole.log(processNumbers([1, 2, 3, 4]));\n",
+  "rubric": {
+    "mustHave": ["использует filter и/или map", "возвращает новый массив", "не мутирует вход"],
+    "failIf": ["изменяет nums через push/splice на исходном массиве", "возвращает неверный результат на примерах"],
+    "edgeCases": ["пустой массив", "все нечётные", "отрицательные чётные"]
+  },
+  "teacherFocus": ["чем map отличается от forEach", "иммутабельность массивов в JS"],
+  "consoleEnabled": true
+}

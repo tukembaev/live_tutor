@@ -1,0 +1,27 @@
+{
+  "id": "medium-js-retry-with-delay",
+  "title": "Retry с задержкой",
+  "category": "medium",
+  "language": "js",
+  "pattern": "promises",
+  "statement": "Реализуй функцию `retry(fn, retries, delay)`.\n`fn` — функция, которая возвращает промис (или значение).\nНужно вызвать `fn`. Если промис режектится (или `fn` бросает ошибку) — подождать `delay` миллисекунд и повторить.\nВсего дополнительных попыток — `retries`. Если попытки кончились — вернуть reject с последней ошибкой.\nЕсли `fn` успешно выполнилась — сразу resolve с результатом.",
+  "examples": [
+    {
+      "input": "fn падает первые 2 раза, retries = 3, delay = 50",
+      "output": "resolve с результатом третьего вызова"
+    },
+    {
+      "input": "fn всегда падает, retries = 2",
+      "output": "reject с последней ошибкой после первой попытки и двух повторов"
+    }
+  ],
+  "constraints": ["retries — число дополнительных попыток после первой", "между попытками обязательна пауза delay мс", "не глотать успех: при первом resolve сразу вернуть результат"],
+  "starterCode": "function retry(fn, retries, delay) {\n  // напиши решение\n}\n\nlet tries = 0;\nfunction flaky() {\n  tries += 1;\n  if (tries < 3) return Promise.reject(new Error('fail ' + tries));\n  return Promise.resolve('ok');\n}\n\nretry(flaky, 3, 40).then((res) => console.log('resolved:', res)).catch((err) => console.log('rejected:', err.message));\n",
+  "rubric": {
+    "mustHave": ["оборачивает вызов в промис и ловит и reject, и синхронный throw", "между неудачными попытками есть setTimeout на delay", "после исчерпания retries режектит последней ошибкой"],
+    "failIf": ["ретраит бесконечно", "не ждёт delay между попытками", "не делает первую попытку сразу (ждёт delay перед самым первым вызовом)"],
+    "edgeCases": ["успех с первой попытки (delay не нужен)", "retries = 0 (только одна попытка)", "fn бросает синхронно, а не через reject", "успех на последней попытке"]
+  },
+  "teacherFocus": ["рекурсия/цикл по оставшимся попыткам + Promise + setTimeout", "Promise.resolve().then(fn) унифицирует sync throw и async reject", "паттерн лежит в основе запросов к API, promiseTimeout и пулов"],
+  "consoleEnabled": true
+}

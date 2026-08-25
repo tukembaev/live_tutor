@@ -1,0 +1,23 @@
+{
+  "id": "medium-js-deep-clone",
+  "title": "Deep Clone",
+  "category": "medium",
+  "language": "js",
+  "pattern": "recursion",
+  "statement": "Реализуй функцию `deepClone(value)`, которая создаёт полностью независимую глубокую копию значения: вложенные объекты, массивы, `Date`, `RegExp`, `Map`, `Set` не должны делить ссылки с оригиналом.\nЦиклические ссылки обрабатывай через `WeakMap` (уже клонированный объект возвращается из кэша).\nНе используй `structuredClone` и `JSON.parse(JSON.stringify(...))` — задача именно на ручную рекурсивную реализацию.",
+  "examples": [
+    {
+      "input": "deepClone({ a: 1, b: { c: [1, 2, { d: 3 }] } })",
+      "output": "новый объект с такой же структурой, но clone.b !== original.b и clone.b.c !== original.b.c"
+    }
+  ],
+  "constraints": ["без structuredClone и JSON.stringify/parse", "поддержать объекты, массивы, примитивы, null, Date, RegExp, Map, Set и циклические ссылки"],
+  "starterCode": "function deepClone(value, seen = new WeakMap()) {\n  // напиши решение рекурсивно\n}\n\nconst original = {\n  a: 1,\n  b: { c: [1, 2, { d: 3 }] },\n  date: new Date(2024, 0, 1),\n  re: /ab+/gi,\n  set: new Set([1, { n: 2 }]),\n};\noriginal.self = original;\n\nconst clone = deepClone(original);\nclone.b.c.push(4);\nconsole.log(original.b.c, clone.b.c);\nconsole.log(original.b !== clone.b);\nconsole.log(clone.self === clone);\n",
+  "rubric": {
+    "mustHave": ["рекурсивно обходит объекты и массивы, создавая новые контейнеры", "примитивы и null возвращаются как есть", "циклические ссылки обрабатываются через WeakMap", "Date/RegExp/Map/Set клонируются в новые экземпляры того же типа"],
+    "failIf": ["возвращает тот же объект/массив по ссылке (shallow copy)", "не различает массив и обычный объект при клонировании", "JSON.parse(JSON.stringify) или structuredClone"],
+    "edgeCases": ["вложенные массивы и объекты вперемешку", "null и undefined значения внутри объекта", "циклическая ссылка (объект ссылается на себя)", "Date, RegExp, Map, Set"]
+  },
+  "teacherFocus": ["рекурсия по типу значения: примитив → вернуть, массив → новый массив, объект → новый объект", "WeakMap для уже клонированных объектов — решение циклических ссылок", "почему JSON.stringify/parse не полное решение (Date, Map, Set, циклы, функции)"],
+  "consoleEnabled": true
+}

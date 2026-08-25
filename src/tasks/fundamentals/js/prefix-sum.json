@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-prefix-sum",
+  "title": "База: префиксные суммы",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "array-methods",
+  "statement": "Построй массив `prefix`, где `prefix[i]` — сумма `nums[0] + ... + nums[i]`.\nЗатем `rangeSum(prefix, l, r)` — сумма `nums[l]..nums[r]` за O(1): `prefix[r] - prefix[l-1]` (для `l === 0` просто `prefix[r]`).\nЭто готовит product-of-array-except-self (там префикс произведений) и окна.",
+  "examples": [
+    {
+      "input": "nums = [2, 3, 1, 4]; range [1, 3]",
+      "output": "prefix = [2, 5, 6, 10]; rangeSum = 8 (3+1+4)"
+    }
+  ],
+  "constraints": ["prefix строится за один проход", "rangeSum без цикла по l..r"],
+  "starterCode": "function buildPrefix(nums) {\n  // напиши решение\n}\n\nfunction rangeSum(prefix, l, r) {\n  // напиши решение\n}\n\nconst prefix = buildPrefix([2, 3, 1, 4]);\nconsole.log(prefix);\nconsole.log(rangeSum(prefix, 1, 3));\nconsole.log(rangeSum(prefix, 0, 2));\n",
+  "rubric": {
+    "mustHave": ["prefix[0] = nums[0], дальше prefix[i] = prefix[i-1] + nums[i]", "rangeSum использует вычитание префиксов", "без повторного суммирования отрезка циклом"],
+    "failIf": ["rangeSum крутит цикл от l до r"],
+    "edgeCases": ["l = r (один элемент)", "весь массив l=0", "отрицательные числа"]
+  },
+  "teacherFocus": ["префикс отвечает на «сумма слева от i»", "except-self: leftProducts[i] * rightProducts[i]", "окно суммы k — частный случай rangeSum"],
+  "consoleEnabled": true
+}

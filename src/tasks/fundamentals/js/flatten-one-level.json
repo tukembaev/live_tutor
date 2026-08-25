@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-flatten-one-level",
+  "title": "База: развернуть массив на 1 уровень",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "recursion",
+  "statement": "Напиши `flattenOnce(arr)` — разверни только **один** уровень вложенности. `[1, [2, 3], [4, [5]]]` → `[1, 2, 3, 4, [5]]`.\nБез `Array.flat`. Цикл: если элемент массив — `push(...element)`, иначе `push(element)`.\nПолный flatten с `depth` — это та же идея плюс рекурсия с уменьшением depth.",
+  "examples": [
+    {
+      "input": "[1, [2, 3], [4, [5]]]",
+      "output": "[1, 2, 3, 4, [5]]"
+    },
+    {
+      "input": "[1, 2, 3]",
+      "output": "[1, 2, 3]"
+    }
+  ],
+  "constraints": ["без Array.prototype.flat", "не мутировать исходный массив", "только 1 уровень"],
+  "starterCode": "function flattenOnce(arr) {\n  // напиши решение\n}\n\nconsole.log(flattenOnce([1, [2, 3], [4, [5]]]));\nconsole.log(flattenOnce([1, 2, 3]));\n",
+  "rubric": {
+    "mustHave": ["новый массив", "Array.isArray решает, concat/spread или цикл по внутреннему массиву", "вложенность глубже 1 не трогает"],
+    "failIf": ["использует flat", "разворачивает всё до конца", "мутирует вход"],
+    "edgeCases": ["уже плоский", "пустые внутренние массивы", "смешанные типы"]
+  },
+  "teacherFocus": ["Array.isArray — развилка clone/flatten/equal", "flatten(arr, depth): если depth=0 вернуть копию, иначе flattenOnce с рекурсией по элементам", "итеративный стек — альтернатива рекурсии"],
+  "consoleEnabled": true
+}

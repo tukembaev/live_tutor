@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-recursion-sum",
+  "title": "База: рекурсивная сумма",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "recursion",
+  "statement": "Напиши `sumTo(n)` — сумму чисел от 1 до n рекурсией: `sumTo(n) = n + sumTo(n-1)`, база `sumTo(1) = 1` (и `sumTo(0) = 0`).\nПотом `sumArray(nums)` — сумму массива рекурсией: первый элемент + сумма хвоста.\nБез циклов. Это мышца для flatten, deepClone, деревьев.",
+  "examples": [
+    {
+      "input": "sumTo(4)",
+      "output": "10"
+    },
+    {
+      "input": "sumArray([1, 2, 3])",
+      "output": "6"
+    }
+  ],
+  "constraints": ["n >= 0", "без циклов for/while в этих двух функциях"],
+  "starterCode": "function sumTo(n) {\n  // напиши решение\n}\n\nfunction sumArray(nums) {\n  // напиши решение\n}\n\nconsole.log(sumTo(4));\nconsole.log(sumArray([1, 2, 3]));\nconsole.log(sumArray([]));\n",
+  "rubric": {
+    "mustHave": ["явный базовый случай (0 / пустой массив)", "рекурсивный шаг уменьшает задачу", "без циклов"],
+    "failIf": ["нет базы → бесконечная рекурсия", "использует цикл вместо рекурсии"],
+    "edgeCases": ["n = 0", "пустой массив → 0", "массив из одного элемента"]
+  },
+  "teacherFocus": ["всегда сначала база, потом шаг", "flatten: база — не массив, шаг — concat рекурсии по элементам", "дерево: база — null, шаг — узел + левое + правое"],
+  "consoleEnabled": true
+}

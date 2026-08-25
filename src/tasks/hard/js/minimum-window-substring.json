@@ -1,0 +1,28 @@
+{
+  "id": "hard-js-minimum-window-substring",
+  "title": "Minimum Window Substring",
+  "category": "hard",
+  "language": "js",
+  "pattern": "sliding-window",
+  "statement": "Даны строки `s` и `t`.\nНайди самую короткую подстроку `s`, содержащую все символы `t` (с учётом повторов). Если такой подстроки нет — верни `\"\"`.",
+  "examples": [
+    {
+      "input": "s = \"ADOBECODEBANC\", t = \"ABC\"",
+      "output": "\"BANC\""
+    },
+    {
+      "input": "s = \"a\", t = \"aa\"",
+      "output": "\"\"",
+      "explanation": "в s только одна 'a', а нужно две"
+    }
+  ],
+  "constraints": ["1 <= s.length, t.length <= 10^5"],
+  "starterCode": "function minWindow(s, t) {\n  // напиши решение\n}\n\nconsole.log(minWindow('ADOBECODEBANC', 'ABC'));\n",
+  "rubric": {
+    "mustHave": ["скользящее окно с двумя указателями", "счётчик требуемых символов (Map/объект) и счётчик 'сколько условий уже выполнено'", "сжимает окно слева при полном покрытии, обновляя минимум"],
+    "failIf": ["перебирает все подстроки O(n^2) или хуже", "не учитывает повторяющиеся символы в t"],
+    "edgeCases": ["t длиннее s", "t содержит повторяющиеся символы", "совпадение равно всей строке s", "совпадений нет"]
+  },
+  "teacherFocus": ["двухуказательное окно + счётчик need/have", "почему right только растёт, а left сжимается пока валидно", "частый паттерн для задач 'минимальное окно, покрывающее условие'"],
+  "consoleEnabled": true
+}

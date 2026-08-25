@@ -1,0 +1,27 @@
+{
+  "id": "easy-react-controlled-input",
+  "title": "Controlled Input",
+  "category": "easy",
+  "language": "react",
+  "pattern": "controlled-components",
+  "statement": "Напиши компонент `NameForm`:\n1) controlled input для имени;\n2) кнопка Submit;\n3) по submit покажи текст `Привет, <имя>!` ниже формы;\n4) пустое имя сабмитить нельзя (покажи ошибку).",
+  "examples": [
+    {
+      "input": "ввод 'Arif' → Submit",
+      "output": "Привет, Arif!"
+    },
+    {
+      "input": "пустой ввод → Submit",
+      "output": "сообщение об ошибке, приветствие не показывается"
+    }
+  ],
+  "constraints": ["controlled input через useState", "preventDefault на submit"],
+  "starterCode": "import { useState } from 'react';\n\nexport function NameForm() {\n  // напиши решение\n  return null;\n}\n",
+  "rubric": {
+    "mustHave": ["value + onChange", "обработка submit", "валидация пустой строки", "показ приветствия"],
+    "failIf": [" uncontrolled input без value", "нет preventDefault"],
+    "edgeCases": ["пробелы-only имя", "повторный submit после ошибки"]
+  },
+  "teacherFocus": ["controlled vs uncontrolled", "единый источник правды в state"],
+  "consoleEnabled": false
+}

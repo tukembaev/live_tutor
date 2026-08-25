@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-contains-duplicate",
+  "title": "Contains Duplicate",
+  "category": "easy",
+  "language": "js",
+  "pattern": "hash-map",
+  "statement": "Дан массив целых чисел `nums`.\nВерни `true`, если хотя бы одно значение встречается более одного раза, иначе `false`.",
+  "examples": [
+    {
+      "input": "nums = [1,2,3,1]",
+      "output": "true"
+    },
+    {
+      "input": "nums = [1,2,3,4]",
+      "output": "false"
+    }
+  ],
+  "constraints": ["1 <= nums.length <= 10^5"],
+  "starterCode": "function containsDuplicate(nums) {\n  // напиши решение\n}\n\nconsole.log(containsDuplicate([1, 2, 3, 1]));\n",
+  "rubric": {
+    "mustHave": ["использует Set/Map для O(n)", "корректный результат на примерах"],
+    "failIf": ["O(n^2) через вложенные циклы без обоснования", "сортировка как единственный путь без пояснения trade-off"],
+    "edgeCases": ["пустой массив", "все элементы одинаковые", "один элемент"]
+  },
+  "teacherFocus": ["Set как способ проверки видимости за O(1)", "trade-off: сортировка O(n log n) vs Set O(n)"],
+  "consoleEnabled": true
+}

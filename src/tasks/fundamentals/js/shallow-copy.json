@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-shallow-copy",
+  "title": "База: поверхностная копия vs мутация",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "objects",
+  "statement": "Напиши `shallowCopy(obj)` — новый объект с теми же ключами верхнего уровня (`{ ...obj }` или `Object.assign`).\nПокажи разницу: после копии `copy.nested.x = 99` меняет и оригинал, а `copy.a = 2` оригинал не трогает.\nВ starter сравни два лога. Понять это нужно до deepClone и deepEqual.",
+  "examples": [
+    {
+      "input": "obj = { a: 1, nested: { x: 1 } }; copy = shallowCopy(obj); copy.a = 2;",
+      "output": "obj.a всё ещё 1, copy !== obj"
+    }
+  ],
+  "constraints": ["копия — другой объект по ссылке", "вложенные объекты остаются теми же ссылками"],
+  "starterCode": "function shallowCopy(obj) {\n  // напиши решение\n}\n\nconst obj = { a: 1, nested: { x: 1 } };\nconst copy = shallowCopy(obj);\ncopy.a = 2;\ncopy.nested.x = 99;\nconsole.log('same ref?', copy === obj);\nconsole.log('obj.a', obj.a, 'copy.a', copy.a);\nconsole.log('shared nested', obj.nested.x, copy.nested.x);\n",
+  "rubric": {
+    "mustHave": ["возвращает новый объект, не исходный", "верхний уровень скопирован", "вложенный объект тот же по ссылке (это и есть shallow)"],
+    "failIf": ["return obj (та же ссылка)", "делает глубокую копию и скрывает учебный эффект"],
+    "edgeCases": ["пустой объект", "массив (если вызовешь — лучше скопировать как объект или явно не требовать)"]
+  },
+  "teacherFocus": ["spread копирует только один уровень", "deepClone нужен, когда nested тоже должен быть новым", "мутация nested после shallow copy — частый баг в React state"],
+  "consoleEnabled": true
+}

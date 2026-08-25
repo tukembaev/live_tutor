@@ -1,0 +1,23 @@
+{
+  "id": "fundamentals-js-this-context",
+  "title": "База: this и потеря контекста",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "closures",
+  "statement": "У объекта `counter` метод `inc` увеличивает `this.count`.\nЕсли вытащить `const fn = counter.inc` и вызвать `fn()`, `this` потеряется.\nНапиши `bindThis(fn, ctx)` — обёртка, которая вызывает `fn` с фиксированным `this = ctx` и пробрасывает аргументы. Без встроенного `bind`.\nЭто скелет bind-polyfill и сохранения this в debounce.",
+  "examples": [
+    {
+      "input": "const inc = bindThis(counter.inc, counter); inc(); inc();",
+      "output": "counter.count === 2"
+    }
+  ],
+  "constraints": ["без Function.prototype.bind", "можно использовать call или apply"],
+  "starterCode": "function bindThis(fn, ctx) {\n  // верни функцию (...args) => fn.call(ctx, ...args)\n}\n\nconst counter = {\n  count: 0,\n  inc(n = 1) {\n    this.count += n;\n    return this.count;\n  },\n};\n\nconst unbound = counter.inc;\ntry {\n  console.log('unbound', unbound());\n} catch (e) {\n  console.log('unbound failed');\n}\n\nconst bound = bindThis(counter.inc, counter);\nconsole.log(bound(), bound(2), counter.count);\n",
+  "rubric": {
+    "mustHave": ["возвращает новую функцию", "вызывает fn с this = ctx", "пробрасывает аргументы"],
+    "failIf": ["использует fn.bind(ctx)", "теряет аргументы", "вызывает fn сразу, а не возвращает обёртку"],
+    "edgeCases": ["вызов без аргументов", "несколько аргументов", "повторные вызовы копят состояние ctx"]
+  },
+  "teacherFocus": ["метод отделённый от объекта теряет this", "полный myBind ещё копит частичные аргументы — это следующий шаг", "debounce: fn.apply(this, args) на последнем вызове"],
+  "consoleEnabled": true
+}

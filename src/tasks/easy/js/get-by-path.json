@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-get-by-path",
+  "title": "Доступ к свойству по пути (get)",
+  "category": "easy",
+  "language": "js",
+  "pattern": "objects",
+  "statement": "Реализуй `get(obj, path, defaultValue)`.\n`path` — строка вроде `'a.b[0].c'` или `'a.b.c'`.\nВерни значение по этому пути. Если на каком-то шаге встречается `undefined`/`null` или ключа нет — верни `defaultValue` (если его не передали — `undefined`).\nНе используй `eval`.",
+  "examples": [
+    {
+      "input": "get({ a: { b: [{ c: 42 }] } }, 'a.b[0].c')",
+      "output": "42"
+    },
+    {
+      "input": "get({ a: { b: 1 } }, 'a.x.c', 'нет')",
+      "output": "'нет'"
+    }
+  ],
+  "constraints": ["без eval", "поддержать точечную нотацию и скобки [index]"],
+  "starterCode": "function get(obj, path, defaultValue) {\n  // напиши решение\n}\n\nconst data = { a: { b: [{ c: 42 }] } };\nconsole.log(get(data, 'a.b[0].c'));\nconsole.log(get(data, 'a.b[1].c', 'нет'));\nconsole.log(get(data, 'a.x', 0));\n",
+  "rubric": {
+    "mustHave": ["разбирает path на сегменты (точки и [index])", "идёт по сегментам, останавливается на null/undefined", "возвращает defaultValue если путь оборвался"],
+    "failIf": ["использует eval или new Function(path)", "падает TypeError при чтении свойства у undefined", "не понимает скобочную нотацию [0]"],
+    "edgeCases": ["пустой path", "defaultValue = 0 или false (это валидные дефолты, не путать с отсутствием)", "path указывает на 0/'' в объекте — это найденное значение, не дефолт", "корень не объект"]
+  },
+  "teacherFocus": ["replace [n] → .n и split('.') — простой парсер пути", "опциональная цепочка вручную: if (cur == null) return defaultValue", "готовит к deepClone/deepEqual: безопасный обход вложенности"],
+  "consoleEnabled": true
+}

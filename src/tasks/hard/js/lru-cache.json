@@ -1,0 +1,23 @@
+{
+  "id": "hard-js-lru-cache",
+  "title": "LRU Cache",
+  "category": "hard",
+  "language": "js",
+  "pattern": "design",
+  "statement": "Реализуй класс `LRUCache` с ограниченной вместимостью `capacity`:\n- `get(key)` — вернуть значение по ключу или `-1`, если ключа нет; обращение делает ключ 'недавно использованным';\n- `put(key, value)` — добавить или обновить значение; если после добавления превышена вместимость — вытеснить наименее недавно использованный ключ.\nОбе операции должны работать за O(1) в среднем.",
+  "examples": [
+    {
+      "input": "LRUCache(2); put(1,1); put(2,2); get(1); put(3,3) [вытесняет 2]; get(2); put(4,4) [вытесняет 1]; get(1); get(3); get(4)",
+      "output": "1, -1, -1, 3, 4"
+    }
+  ],
+  "constraints": ["1 <= capacity <= 3000", "get/put амортизированно O(1)"],
+  "starterCode": "class LRUCache {\n  constructor(capacity) {\n    // напиши решение: Map (сохраняет порядок вставки) или Map + doubly linked list\n  }\n\n  get(key) {\n    // напиши решение\n  }\n\n  put(key, value) {\n    // напиши решение\n  }\n}\n\nconst cache = new LRUCache(2);\ncache.put(1, 1);\ncache.put(2, 2);\nconsole.log(cache.get(1)); // 1\ncache.put(3, 3); // вытесняет ключ 2\nconsole.log(cache.get(2)); // -1\ncache.put(4, 4); // вытесняет ключ 1\nconsole.log(cache.get(1)); // -1\nconsole.log(cache.get(3)); // 3\nconsole.log(cache.get(4)); // 4\n",
+  "rubric": {
+    "mustHave": ["get(key) обновляет 'свежесть' ключа (перемещает в конец порядка использования)", "put при превышении capacity вытесняет именно наименее недавно использованный ключ", "оба метода работают за O(1) — через JS Map (сохраняет порядок вставки, delete+set для обновления порядка) либо явный doubly linked list + hash map"],
+    "failIf": ["ищет LRU-ключ линейным перебором O(n) при каждом put", "get не обновляет порядок использования (не делает ключ 'свежим')"],
+    "edgeCases": ["capacity = 1", "повторный put существующего ключа (обновление значения без изменения размера)", "get несуществующего ключа", "put уже переполненного кэша подряд несколько раз"]
+  },
+  "teacherFocus": ["почему JS Map подходит: порядок ключей = порядок вставки, delete+set эмулирует 'переместить в конец'", "классическая реализация через doubly linked list + hash map для строгого O(1) и как её объяснить на собесе", "это частый design-вопрос на middle/senior — важно проговорить trade-offs, а не только код"],
+  "consoleEnabled": true
+}

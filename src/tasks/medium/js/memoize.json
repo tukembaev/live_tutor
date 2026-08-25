@@ -1,0 +1,23 @@
+{
+  "id": "medium-js-memoize",
+  "title": "Memoize",
+  "category": "medium",
+  "language": "js",
+  "pattern": "closures",
+  "statement": "Реализуй функцию `memoize(fn)`, которая возвращает обёртку над `fn`, кэширующую результат по аргументам вызова.\nПри повторном вызове с теми же аргументами результат должен браться из кэша, а не пересчитываться.",
+  "examples": [
+    {
+      "input": "let calls = 0;\nconst slowSquare = memoize((n) => { calls++; return n * n; });\nslowSquare(5); slowSquare(5); slowSquare(6);",
+      "output": "calls === 2 (для 5 вычислено один раз, для 6 — отдельно)"
+    }
+  ],
+  "constraints": ["поддержать функции с одним или несколькими аргументами (сериализация ключа кэша)"],
+  "starterCode": "function memoize(fn) {\n  // напиши решение\n}\n\nlet calls = 0;\nconst slowSquare = memoize((n) => {\n  calls++;\n  return n * n;\n});\nconsole.log(slowSquare(5), slowSquare(5), slowSquare(6));\nconsole.log('calls:', calls); // ожидается 2\n",
+  "rubric": {
+    "mustHave": ["использует Map/объект в замыкании для хранения кэша между вызовами", "формирует стабильный ключ кэша из аргументов (например JSON.stringify(args))", "при совпадении ключа возвращает закэшированный результат без повторного вызова fn"],
+    "failIf": ["кэш пересоздаётся при каждом вызове обёртки (не переживает между вызовами)", "не различает разные наборы аргументов (один и тот же результат для всех входов)"],
+    "edgeCases": ["функция без аргументов", "несколько аргументов", "аргументы — объекты (учитывать ограничения сериализации через JSON.stringify)"]
+  },
+  "teacherFocus": ["замыкание с Map как кэш — тот же механизм, что в debounce/throttle, но для результатов, а не таймеров", "trade-off: JSON.stringify как простой, но не идеальный способ формировать ключ", "мемоизация — основа React.useMemo/useCallback концептуально"],
+  "consoleEnabled": true
+}

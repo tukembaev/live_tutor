@@ -1,0 +1,27 @@
+{
+  "id": "easy-js-reverse-linked-list",
+  "title": "Reverse Linked List",
+  "category": "easy",
+  "language": "js",
+  "pattern": "linked-list",
+  "statement": "Дан односвязный список (каждый узел — `{ val, next }`).\nРазверни список и верни голову нового списка.\nВ starter-коде уже есть хелперы `arrayToList`/`listToArray` для удобства тестирования через `console.log`.",
+  "examples": [
+    {
+      "input": "head = [1,2,3,4,5]",
+      "output": "[5,4,3,2,1]"
+    },
+    {
+      "input": "head = []",
+      "output": "[]"
+    }
+  ],
+  "constraints": ["0 <= длина списка <= 5000"],
+  "starterCode": "function ListNode(val, next = null) {\n  this.val = val;\n  this.next = next;\n}\n\nfunction arrayToList(arr) {\n  let head = null;\n  for (let i = arr.length - 1; i >= 0; i--) head = new ListNode(arr[i], head);\n  return head;\n}\n\nfunction listToArray(head) {\n  const res = [];\n  while (head) {\n    res.push(head.val);\n    head = head.next;\n  }\n  return res;\n}\n\nfunction reverseList(head) {\n  // напиши решение\n}\n\nconsole.log(listToArray(reverseList(arrayToList([1, 2, 3, 4, 5]))));\n",
+  "rubric": {
+    "mustHave": ["итеративный или рекурсивный разворот с переприсваиванием next", "O(n) время, O(1) память для итеративного варианта", "корректно возвращает новую голову"],
+    "failIf": ["теряет узлы (нет сохранения prev/next перед перезаписью)", "не обновляет next у последнего элемента (должен стать null)"],
+    "edgeCases": ["пустой список", "список из одного узла", "список из двух узлов"]
+  },
+  "teacherFocus": ["итеративный разворот через prev/curr/next", "почему порядок операций важен — сначала сохранить next, потом переписать", "рекурсивный вариант и его O(n) стек вызовов"],
+  "consoleEnabled": true
+}

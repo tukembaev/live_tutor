@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-sort-two-ends",
+  "title": "База: сортировка и сумма с концов",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "two-pointers",
+  "statement": "Дан неотсортированный массив **различных** чисел и `target`.\nСкопируй, отсортируй, поставь left/right с концов: если сумма меньше target — left++, если больше — right--, если равно — верни эти два числа (не индексы).\nЭто мост к two-sum-ii (уже отсортирован) и 3sum (сортировка + те же указатели внутри цикла).",
+  "examples": [
+    {
+      "input": "nums = [3, 8, 1, 5], target = 6",
+      "output": "[1, 5]"
+    },
+    {
+      "input": "nums = [1, 2, 4], target = 8",
+      "output": "null"
+    }
+  ],
+  "constraints": ["после сортировки один проход two pointers", "не мутировать исходный массив"],
+  "starterCode": "function pairWithSum(nums, target) {\n  // скопируй, отсортируй, два указателя\n}\n\nconsole.log(pairWithSum([3, 8, 1, 5], 6));\nconsole.log(pairWithSum([1, 2, 4], 8));\n",
+  "rubric": {
+    "mustHave": ["копия + sort", "left/right пока left < right", "сдвиг того указателя, который приближает сумму к target"],
+    "failIf": ["только вложенный перебор без сортировки как единственный приём (это другая задача — two-sum через Map)", "мутирует входной nums"],
+    "edgeCases": ["пары нет", "пара на краях отсортированного массива", "отрицательные числа"]
+  },
+  "teacherFocus": ["сортировка даёт порядок, указатели эксплуатируют порядок", "two-sum без сортировки быстрее через Map и сохраняет индексы", "3sum: фиксируешь i и запускаешь эту пару на хвосте"],
+  "consoleEnabled": true
+}

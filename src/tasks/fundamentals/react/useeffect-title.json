@@ -1,0 +1,28 @@
+{
+  "id": "fundamentals-react-useeffect-title",
+  "title": "useEffect: заголовок документа",
+  "category": "fundamentals",
+  "language": "react",
+  "pattern": "react-hooks",
+  "statement": "Напиши компонент `DocTitle`, который принимает prop `title: string` и при каждом изменении `title` обновляет `document.title` через `useEffect`.\nТакже покажи текущий title в JSX.",
+  "examples": [
+    {
+      "input": "title = 'Home'",
+      "output": "document.title === 'Home'"
+    },
+    {
+      "input": "title меняется на 'Profile'",
+      "output": "document.title === 'Profile'",
+      "explanation": "эффект срабатывает на изменение зависимости"
+    }
+  ],
+  "constraints": ["использовать useEffect", "зависимость — title"],
+  "starterCode": "import { useEffect } from 'react';\n\ntype Props = { title: string };\n\nexport function DocTitle({ title }: Props) {\n  // напиши решение\n  return null;\n}\n",
+  "rubric": {
+    "mustHave": ["useEffect с зависимостью [title]", "обновляет document.title", "рендерит title"],
+    "failIf": ["эффект без массива зависимостей при необходимости синка с title", "не обновляет title при смене prop"],
+    "edgeCases": ["пустая строка title", "быстрая смена title"]
+  },
+  "teacherFocus": ["массив зависимостей useEffect", "синхронизация с внешней системой"],
+  "consoleEnabled": false
+}

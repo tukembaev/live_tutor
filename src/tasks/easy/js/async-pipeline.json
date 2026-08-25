@@ -1,0 +1,24 @@
+{
+  "id": "easy-js-async-pipeline",
+  "title": "Последовательное выполнение промисов",
+  "category": "easy",
+  "language": "js",
+  "pattern": "promises",
+  "statement": "Дан массив асинхронных функций `[fn1, fn2, fn3, ...]` и начальное значение `init`.\nРеализуй `asyncPipeline(fns, init)`: выполни функции **строго по очереди** (не параллельно) и передавай результат предыдущей в следующую.\nВерни промис с финальным значением.\nЕсли любая функция режектится — весь пайплайн должен режектнуться этой ошибкой.",
+  "examples": [
+    {
+      "input": "fns = [async (x) => x + 1, async (x) => x * 2], init = 3",
+      "output": "8",
+      "explanation": "3 + 1 = 4, затем 4 * 2 = 8"
+    }
+  ],
+  "constraints": ["не запускать следующую функцию, пока предыдущая не завершилась", "поддержать и Promise, и обычные значения из fn"],
+  "starterCode": "function asyncPipeline(fns, init) {\n  // напиши решение\n}\n\nconst fns = [\n  async (x) => {\n    await new Promise((r) => setTimeout(r, 20));\n    return x + 1;\n  },\n  async (x) => x * 2,\n];\n\nasyncPipeline(fns, 3).then((res) => console.log(res));\n",
+  "rubric": {
+    "mustHave": ["идёт по массиву слева направо через for/reduce, await каждый шаг", "результат шага i становится аргументом шага i+1", "ошибка любого шага прерывает цепочку"],
+    "failIf": ["запускает все fn параллельно через Promise.all", "игнорирует возвращаемые значения и всегда передаёт init"],
+    "edgeCases": ["пустой массив fns (вернуть init)", "одна функция", "функция возвращает не промис, а обычное значение"]
+  },
+  "teacherFocus": ["reduce((p, fn) => p.then(fn), Promise.resolve(init)) — та же идея, что pipe, но асинхронно", "await в цикле for — самый читаемый вариант последовательного выполнения", "готовят к compose/pipe, retry и к пониманию, чем пайплайн отличается от Promise.all"],
+  "consoleEnabled": true
+}

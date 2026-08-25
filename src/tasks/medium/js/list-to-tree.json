@@ -1,0 +1,23 @@
+{
+  "id": "medium-js-list-to-tree",
+  "title": "Плоский список в дерево",
+  "category": "medium",
+  "language": "js",
+  "pattern": "trees",
+  "statement": "Дан массив узлов `{ id, parentId, ... }`. `parentId === null` означает корень.\nПострой дерево: у каждого узла появится массив `children`. Верни массив корней.\nРешение за O(n): сначала положи все узлы в `Map` по `id`, затем одним проходом привяжи детей к родителям.",
+  "examples": [
+    {
+      "input": "[{ id: 1, parentId: null, name: 'root' }, { id: 2, parentId: 1, name: 'child' }]",
+      "output": "[{ id: 1, parentId: null, name: 'root', children: [{ id: 2, parentId: 1, name: 'child', children: [] }] }]"
+    }
+  ],
+  "constraints": ["O(n) время, без вложенных filter по parentId", "несколько корней допустимы", "не мутировать исходные объекты — создавай новые или копируй"],
+  "starterCode": "function listToTree(items) {\n  // напиши решение\n}\n\nconst items = [\n  { id: 1, parentId: null, name: 'root' },\n  { id: 2, parentId: 1, name: 'a' },\n  { id: 3, parentId: 1, name: 'b' },\n  { id: 4, parentId: 2, name: 'a1' },\n];\n\nconsole.log(JSON.stringify(listToTree(items), null, 2));\n",
+  "rubric": {
+    "mustHave": ["Map/объект id → узел с children: []", "второй проход: если parentId == null — в корни, иначе push в parent.children", "O(n), без поиска родителя через filter каждый раз"],
+    "failIf": ["вложенные циклы O(n^2) по всему массиву", "теряет узлы без детей или пустые children", "мутирует исходные объекты, если это ломает повторный вызов"],
+    "edgeCases": ["несколько корней", "только корень без детей", "глубокая цепочка parent → child → grandchild", "порядок детей как в исходном массиве"]
+  },
+  "teacherFocus": ["индексация по id в Map — ключ к O(n) для любых графов «родитель-дети»", "это обратная задача к tree-to-list и родственник DOM/меню/комментариев", "осторожно с parentId: 0 — это валидный id, проверка через == null"],
+  "consoleEnabled": true
+}

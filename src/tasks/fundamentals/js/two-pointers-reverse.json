@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-js-two-pointers-reverse",
+  "title": "База: два указателя с концов",
+  "category": "fundamentals",
+  "language": "js",
+  "pattern": "two-pointers",
+  "statement": "Напиши `reverseInPlace(nums)` — разверни массив на месте, двигая `left` с начала и `right` с конца, пока они не встретятся.\nВерни тот же массив. Без `reverse()`.\nЭто жест two-pointers для palindrome, two-sum-ii и container-with-most-water.",
+  "examples": [
+    {
+      "input": "nums = [1, 2, 3, 4]",
+      "output": "[4, 3, 2, 1]"
+    },
+    {
+      "input": "nums = [1]",
+      "output": "[1]"
+    }
+  ],
+  "constraints": ["O(1) доп. памяти", "менять элементы местами через временную переменную или деструктуризацию"],
+  "starterCode": "function reverseInPlace(nums) {\n  // left = 0, right = nums.length - 1\n}\n\nconst a = [1, 2, 3, 4];\nreverseInPlace(a);\nconsole.log(a);\n",
+  "rubric": {
+    "mustHave": ["два индекса left и right", "swap и сдвиг left++, right--", "остановка когда left >= right"],
+    "failIf": ["создаёт новый массив вместо мутации", "использует Array.prototype.reverse"],
+    "edgeCases": ["пустой массив", "один элемент", "чётная и нечётная длина"]
+  },
+  "teacherFocus": ["left/right — универсальный шаблон: сжимаем диапазон", "для palindrome сравниваешь s[left] и s[right] вместо swap", "для two-sum-ii двигаешь тот указатель, который уменьшает/увеличивает сумму"],
+  "consoleEnabled": true
+}

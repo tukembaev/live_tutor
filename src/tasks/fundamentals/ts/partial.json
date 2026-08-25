@@ -1,0 +1,27 @@
+{
+  "id": "fundamentals-ts-partial",
+  "title": "Тип Partial",
+  "category": "fundamentals",
+  "language": "ts",
+  "pattern": "utility-types",
+  "statement": "Дан тип `Settings` с обязательными полями `theme` и `lang`.\nНапиши функцию `updateSettings(current: Settings, patch: Partial<Settings>): Settings`, которая возвращает новый объект настроек: текущие значения + переопределения из `patch`.",
+  "examples": [
+    {
+      "input": "current = { theme: 'dark', lang: 'ru' }, patch = { theme: 'light' }",
+      "output": "{ theme: 'light', lang: 'ru' }"
+    },
+    {
+      "input": "current = { theme: 'dark', lang: 'ru' }, patch = {}",
+      "output": "{ theme: 'dark', lang: 'ru' }"
+    }
+  ],
+  "constraints": ["использовать Partial", "не мутировать current"],
+  "starterCode": "type Settings = {\n  theme: 'light' | 'dark';\n  lang: string;\n};\n\nfunction updateSettings(current: Settings, patch: Partial<Settings>): Settings {\n  // напиши решение\n}\n",
+  "rubric": {
+    "mustHave": ["сигнатура с Partial<Settings>", "merge через spread или Object.assign без мутации", "возвращает полный Settings"],
+    "failIf": ["мутирует current", "теряет поля, которых нет в patch"],
+    "edgeCases": ["пустой patch", "оба поля в patch"]
+  },
+  "teacherFocus": ["Partial делает все поля опциональными", "паттерн immutable update"],
+  "consoleEnabled": false
+}
