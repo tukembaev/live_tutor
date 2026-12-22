@@ -77,10 +77,10 @@ export function CodeEditor({
   }, [])
 
   return (
-    <div className="h-full min-h-[420px] overflow-hidden rounded-xl border border-slate-700">
+    <div className="h-full min-h-[420px] overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-sm">
       <Editor
         height="100%"
-        theme="vs-dark"
+        theme="vs"
         language={languageMap[language]}
         value={value}
         onChange={(next) => onChange(next ?? '')}

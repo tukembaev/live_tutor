@@ -1,5 +1,16 @@
 import { Link } from 'react-router-dom'
-import { useMemo, useState, type ReactNode } from 'react'
+import { useMemo, useState } from 'react'
+import { Button } from '@/components/ui/button'
+import { Badge } from '@/components/ui/badge'
+import { Card, CardContent } from '@/components/ui/card'
+import { Label } from '@/components/ui/label'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select'
 import { getAllPatterns, tasks } from '../../data/taskLoader'
 import type { TaskCategory, TaskLanguage } from '../../types/task'
 
@@ -24,6 +35,30 @@ export function TaskListPage() {
   const [pattern, setPattern] = useState<string>('all')
   const patterns = useMemo(() => getAllPatterns(), [])
 
+  const categoryItems = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(categoryLabels).map(([value, label]) => [value, label]),
+      ),
+    [],
+  )
+
+  const languageItems = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(languageLabels).map(([value, label]) => [value, label]),
+      ),
+    [],
+  )
+
+  const patternItems = useMemo(
+    () => ({
+      all: 'Все паттерны',
+      ...Object.fromEntries(patterns.map((item) => [item, item])),
+    }),
+    [patterns],
+  )
+
   const filtered = useMemo(() => {
     return tasks.filter((task) => {
       if (category !== 'all' && task.category !== category) return false
@@ -34,121 +69,155 @@ export function TaskListPage() {
   }, [category, language, pattern])
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8">
-      <header className="mb-8">
-        <div className="mb-2 flex items-center justify-between gap-4">
-          <p className="text-sm uppercase tracking-[0.2em] text-cyan-300/80">
-            Live Coding Trainer
-          </p>
-          <div className="flex items-center gap-4">
-            <Link
-              to="/interview"
-              className="text-sm text-cyan-300 underline decoration-cyan-500/40 underline-offset-2 hover:decoration-cyan-300"
-            >
-              Собеседование
-            </Link>
-            <Link
-              to="/quiz"
-              className="text-sm text-cyan-300 underline decoration-cyan-500/40 underline-offset-2 hover:decoration-cyan-300"
-            >
-              JS Quiz
-            </Link>
-          </div>
-        </div>
-        <h1 className="text-3xl font-semibold text-white">Каталог задач</h1>
-        <p className="mt-2 max-w-2xl text-slate-300">
-          Тренируй паттерны, JS/TS и React для собесов. Подсказки и оценка — по
-          кнопкам через LLM. Без скрытых тестов.
+    <div className="min-h-full bg-zinc-50 text-zinc-950">
+      <div className="mx-auto flex max-w-5xl items-center justify-between px-4 pt-6">
+        <p className="text-xs uppercase tracking-[0.2em] text-muted-foreground">
+          Live Coding Trainer
         </p>
-      </header>
-
-      <div className="mb-6 grid gap-3 rounded-2xl border border-slate-700/80 bg-slate-900/60 p-4 md:grid-cols-3">
-        <label className="flex flex-col gap-1 text-sm text-slate-300">
-          Категория
-          <select
-            className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-white"
-            value={category}
-            onChange={(e) => setCategory(e.target.value as TaskCategory | 'all')}
+        <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="sm"
+            nativeButton={false}
+            render={<Link to="/interview" />}
           >
-            {Object.entries(categoryLabels).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm text-slate-300">
-          Язык
-          <select
-            className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-white"
-            value={language}
-            onChange={(e) => setLanguage(e.target.value as TaskLanguage | 'all')}
+            Собеседование
+          </Button>
+          <Button
+            variant="ghost"
+            size="sm"
+            nativeButton={false}
+            render={<Link to="/quiz" />}
           >
-            {Object.entries(languageLabels).map(([value, label]) => (
-              <option key={value} value={value}>
-                {label}
-              </option>
-            ))}
-          </select>
-        </label>
-
-        <label className="flex flex-col gap-1 text-sm text-slate-300">
-          Паттерн
-          <select
-            className="rounded-lg border border-slate-600 bg-slate-950 px-3 py-2 text-white"
-            value={pattern}
-            onChange={(e) => setPattern(e.target.value)}
-          >
-            <option value="all">Все паттерны</option>
-            {patterns.map((p) => (
-              <option key={p} value={p}>
-                {p}
-              </option>
-            ))}
-          </select>
-        </label>
+            JS Quiz
+          </Button>
+        </div>
       </div>
 
-      <p className="mb-4 text-sm text-slate-400">
-        Найдено: {filtered.length} из {tasks.length}
-      </p>
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-4 py-8">
+        <header>
+          <h1 className="font-heading text-3xl font-semibold tracking-tight">
+            Каталог задач
+          </h1>
+          <p className="mt-1 max-w-2xl text-sm text-muted-foreground">
+            Тренируй паттерны, JS/TS и React для собесов. Подсказки и оценка —
+            по кнопкам через LLM. Без скрытых тестов.
+          </p>
+        </header>
 
-      <div className="grid gap-3">
-        {filtered.map((task) => (
-          <Link
-            key={task.id}
-            to={`/task/${task.id}`}
-            className="group rounded-2xl border border-slate-700/80 bg-slate-900/50 p-4 transition hover:border-cyan-500/60 hover:bg-slate-900"
-          >
-            <div className="flex flex-wrap items-center gap-2">
-              <h2 className="text-lg font-medium text-white group-hover:text-cyan-200">
-                {task.title}
-              </h2>
-              <Badge>{categoryLabels[task.category]}</Badge>
-              <Badge>{languageLabels[task.language]}</Badge>
-              <Badge>{task.pattern}</Badge>
+        <Card className="bg-white shadow-sm">
+          <CardContent className="flex flex-col gap-4">
+            <div className="grid gap-3 sm:grid-cols-3">
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="task-category">Категория</Label>
+                <Select
+                  value={category}
+                  onValueChange={(value) => {
+                    if (value) setCategory(value as TaskCategory | 'all')
+                  }}
+                  items={categoryItems}
+                >
+                  <SelectTrigger id="task-category" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {Object.entries(categoryLabels).map(([value, label]) => (
+                      <SelectItem key={value} value={value}>
+                        {label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="task-language">Язык</Label>
+                <Select
+                  value={language}
+                  onValueChange={(value) => {
+                    if (value) setLanguage(value as TaskLanguage | 'all')
+                  }}
+                  items={languageItems}
+                >
+                  <SelectTrigger id="task-language" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {Object.entries(languageLabels).map(([value, label]) => (
+                      <SelectItem key={value} value={value}>
+                        {label}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div className="flex flex-col gap-1.5">
+                <Label htmlFor="task-pattern">Паттерн</Label>
+                <Select
+                  value={pattern}
+                  onValueChange={(value) => {
+                    if (value) setPattern(value)
+                  }}
+                  items={patternItems}
+                >
+                  <SelectTrigger id="task-pattern" className="w-full">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="all">Все паттерны</SelectItem>
+                    {patterns.map((item) => (
+                      <SelectItem key={item} value={item}>
+                        {item}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
             </div>
-            <p className="mt-2 line-clamp-2 text-sm text-slate-400">
-              {task.statement}
-            </p>
-          </Link>
-        ))}
 
-        {filtered.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-slate-600 p-8 text-center text-slate-400">
-            Нет задач по выбранным фильтрам. Добавь файлы в `src/tasks/…`.
-          </div>
-        )}
+            <p className="text-sm text-muted-foreground">
+              Найдено {filtered.length} из {tasks.length}
+            </p>
+          </CardContent>
+        </Card>
+
+        <div className="grid gap-3">
+          {filtered.map((task) => (
+            <Link key={task.id} to={`/task/${task.id}`} className="group block">
+              <Card className="bg-white shadow-sm transition hover:border-zinc-300 hover:shadow-md">
+                <CardContent className="flex flex-col gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <h2 className="text-lg font-medium text-zinc-900 group-hover:text-zinc-700">
+                      {task.title}
+                    </h2>
+                    <Badge variant="secondary" className="font-normal">
+                      {categoryLabels[task.category]}
+                    </Badge>
+                    <Badge variant="secondary" className="font-normal">
+                      {languageLabels[task.language]}
+                    </Badge>
+                    <Badge variant="outline" className="font-normal">
+                      {task.pattern}
+                    </Badge>
+                  </div>
+                  <p className="line-clamp-2 text-sm text-muted-foreground">
+                    {task.statement}
+                  </p>
+                </CardContent>
+              </Card>
+            </Link>
+          ))}
+
+          {filtered.length === 0 && (
+            <Card className="bg-white shadow-sm">
+              <CardContent className="py-16 text-center text-muted-foreground">
+                Нет задач по выбранным фильтрам. Добавь файлы в `src/tasks/…`.
+              </CardContent>
+            </Card>
+          )}
+        </div>
       </div>
     </div>
-  )
-}
-
-function Badge({ children }: { children: ReactNode }) {
-  return (
-    <span className="rounded-full border border-slate-600 bg-slate-950 px-2 py-0.5 text-xs text-slate-300">
-      {children}
-    </span>
   )
 }

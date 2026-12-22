@@ -9,14 +9,14 @@ function ensureStyles() {
   style.id = 'quokka-monaco-styles'
   style.textContent = `
     .quokka-inline {
-      color: #94a3b8 !important;
+      color: #71717a !important;
       font-style: italic;
       margin-left: 1.25rem;
-      opacity: 0.85;
+      opacity: 0.9;
       pointer-events: none;
     }
     .quokka-inline-error {
-      color: #fb7185 !important;
+      color: #e11d48 !important;
       font-style: italic;
       margin-left: 1.25rem;
       opacity: 0.95;
@@ -30,7 +30,7 @@ function ensureStyles() {
       border-radius: 2px;
     }
     .quokka-cover-skip {
-      background: #64748b;
+      background: #a1a1aa;
       width: 8px !important;
       height: 8px !important;
       margin-left: 4px;

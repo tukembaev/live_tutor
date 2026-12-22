@@ -1,5 +1,6 @@
 import type { EvaluateResult, InlineComment, Task } from '../../types/task'
 import type { QuokkaResult } from '../../lib/quokka/types'
+import { Badge } from '@/components/ui/badge'
 import { MarkdownContent } from '../Markdown/MarkdownContent'
 import { QuokkaPanel } from '../Quokka/QuokkaPanel'
 
@@ -51,8 +52,8 @@ export function LeftPanel({
   quokka,
 }: Props) {
   return (
-    <div className="flex h-full min-h-0 flex-col rounded-2xl border border-slate-700/80 bg-slate-900/50">
-      <div className="flex flex-wrap gap-1 border-b border-slate-700 p-2">
+    <div className="flex h-full min-h-0 flex-col rounded-2xl border border-zinc-200 bg-white shadow-sm">
+      <div className="flex flex-wrap gap-1 border-b border-zinc-200 p-2">
         {tabs.map((tab) => (
           <button
             key={tab.id}
@@ -60,8 +61,8 @@ export function LeftPanel({
             onClick={() => onTabChange(tab.id)}
             className={`rounded-lg px-3 py-1.5 text-sm transition ${
               activeTab === tab.id
-                ? 'bg-cyan-600 text-white'
-                : 'text-slate-300 hover:bg-slate-800'
+                ? 'bg-zinc-900 text-white'
+                : 'text-zinc-600 hover:bg-zinc-100'
             }`}
           >
             {tab.label}
@@ -69,7 +70,7 @@ export function LeftPanel({
         ))}
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto p-4 text-sm leading-6 text-slate-200">
+      <div className="min-h-0 flex-1 overflow-auto p-4 text-sm leading-6 text-zinc-700">
         {activeTab === 'statement' && <StatementView task={task} />}
         {activeTab === 'teacher' && (
           <EmptyOrMarkdown
@@ -109,40 +110,40 @@ function StatementView({ task }: { task: Task }) {
   return (
     <div className="space-y-5">
       <div>
-        <h2 className="text-xl font-semibold tracking-tight text-white">
+        <h2 className="text-xl font-semibold tracking-tight text-zinc-900">
           {task.title}
         </h2>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="mt-1 text-xs text-muted-foreground">
           {task.category} · {task.language} · {task.pattern}
         </p>
       </div>
 
-      <MarkdownContent content={task.statement} />
+      <MarkdownContent content={task.statement} tone="light" />
 
       <section>
-        <h3 className="mb-2 text-[0.95rem] font-semibold text-cyan-100/95">
+        <h3 className="mb-2 text-[0.95rem] font-semibold text-zinc-800">
           Примеры
         </h3>
         <div className="space-y-2">
           {task.examples.map((example, index) => (
             <div
               key={index}
-              className="rounded-xl border border-slate-700/80 bg-slate-950/70 p-3"
+              className="rounded-xl border border-zinc-200 bg-zinc-50 p-3"
             >
               <p className="text-[0.925rem] leading-7">
-                <span className="font-semibold text-amber-200/90">Вход:</span>{' '}
-                <code className="rounded-md bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[0.82em] text-cyan-200">
+                <span className="font-semibold text-zinc-900">Вход:</span>{' '}
+                <code className="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.82em] text-zinc-800">
                   {example.input}
                 </code>
               </p>
               <p className="text-[0.925rem] leading-7">
-                <span className="font-semibold text-amber-200/90">Выход:</span>{' '}
-                <code className="rounded-md bg-cyan-500/10 px-1.5 py-0.5 font-mono text-[0.82em] text-cyan-200">
+                <span className="font-semibold text-zinc-900">Выход:</span>{' '}
+                <code className="rounded-md bg-zinc-100 px-1.5 py-0.5 font-mono text-[0.82em] text-zinc-800">
                   {example.output}
                 </code>
               </p>
               {example.explanation && (
-                <p className="mt-1 text-[0.9rem] italic leading-6 text-cyan-300/80">
+                <p className="mt-1 text-[0.9rem] italic leading-6 text-zinc-600">
                   {example.explanation}
                 </p>
               )}
@@ -153,14 +154,14 @@ function StatementView({ task }: { task: Task }) {
 
       {task.constraints.length > 0 && (
         <section>
-          <h3 className="mb-2 text-[0.95rem] font-semibold text-cyan-100/95">
+          <h3 className="mb-2 text-[0.95rem] font-semibold text-zinc-800">
             Ограничения
           </h3>
           <ul className="list-none space-y-1.5">
             {task.constraints.map((item) => (
               <li
                 key={item}
-                className="relative pl-4 text-[0.925rem] leading-7 text-slate-300 before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-cyan-400/70"
+                className="relative pl-4 text-[0.925rem] leading-7 text-zinc-700 before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-zinc-400"
               >
                 {item}
               </li>
@@ -170,16 +171,16 @@ function StatementView({ task }: { task: Task }) {
       )}
 
       <section>
-        <h3 className="mb-2 text-[0.95rem] font-semibold text-cyan-100/95">
+        <h3 className="mb-2 text-[0.95rem] font-semibold text-zinc-800">
           На что смотреть
         </h3>
         <ul className="list-none space-y-1.5">
           {task.teacherFocus.map((item) => (
             <li
               key={item}
-              className="relative pl-4 text-[0.925rem] leading-7 text-slate-300 before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-cyan-400/70"
+              className="relative pl-4 text-[0.925rem] leading-7 text-zinc-700 before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-zinc-400"
             >
-              <strong className="font-semibold text-amber-200/90">{item}</strong>
+              <strong className="font-semibold text-zinc-900">{item}</strong>
             </li>
           ))}
         </ul>
@@ -196,22 +197,22 @@ function EmptyOrMarkdown({
   empty: string
 }) {
   if (!text) {
-    return <p className="text-slate-400">{empty}</p>
+    return <p className="text-muted-foreground">{empty}</p>
   }
-  return <MarkdownContent content={text} />
+  return <MarkdownContent content={text} tone="light" />
 }
 
 function InlineView({ comments }: { comments: InlineComment[] | null }) {
   if (!comments) {
     return (
-      <p className="text-slate-400">
+      <p className="text-muted-foreground">
         Нажми «Inline», чтобы получить построчные комментарии.
       </p>
     )
   }
 
   if (comments.length === 0) {
-    return <p className="text-slate-400">LLM не нашёл значимых строк.</p>
+    return <p className="text-muted-foreground">LLM не нашёл значимых строк.</p>
   }
 
   return (
@@ -219,13 +220,13 @@ function InlineView({ comments }: { comments: InlineComment[] | null }) {
       {comments.map((item, index) => (
         <div
           key={`${item.line}-${index}`}
-          className="rounded-xl border border-slate-700/80 bg-slate-950/70 p-3"
+          className="rounded-xl border border-zinc-200 bg-zinc-50 p-3"
         >
           <div className="mb-1 flex items-center gap-2">
-            <span className="text-xs text-slate-400">строка {item.line}</span>
+            <span className="text-xs text-muted-foreground">строка {item.line}</span>
             <VerdictBadge verdict={item.verdict} />
           </div>
-          <MarkdownContent content={item.comment} />
+          <MarkdownContent content={item.comment} tone="light" />
         </div>
       ))}
     </div>
@@ -235,7 +236,7 @@ function InlineView({ comments }: { comments: InlineComment[] | null }) {
 function EvaluateView({ result }: { result: EvaluateResult | null }) {
   if (!result) {
     return (
-      <p className="text-slate-400">
+      <p className="text-muted-foreground">
         Нажми «Оценить быстро» или «Оценить подробно».
       </p>
     )
@@ -246,30 +247,30 @@ function EvaluateView({ result }: { result: EvaluateResult | null }) {
       <div
         className={`rounded-xl border p-3 ${
           result.pass
-            ? 'border-emerald-500/50 bg-emerald-950/40'
-            : 'border-rose-500/50 bg-rose-950/40'
+            ? 'border-emerald-200 bg-emerald-50'
+            : 'border-rose-200 bg-rose-50'
         }`}
       >
-        <p className="text-lg font-semibold">
+        <p className="text-lg font-semibold text-zinc-900">
           {result.pass ? 'PASS' : 'FAIL'} · {result.score}/100
         </p>
         <div className="mt-1">
-          <MarkdownContent content={result.summary} />
+          <MarkdownContent content={result.summary} tone="light" />
         </div>
       </div>
 
       {result.issues.length > 0 && (
         <section>
-          <h3 className="mb-2 text-[0.95rem] font-semibold text-cyan-100/95">
+          <h3 className="mb-2 text-[0.95rem] font-semibold text-zinc-800">
             Проблемы
           </h3>
           <ul className="list-none space-y-1.5">
             {result.issues.map((issue) => (
               <li
                 key={issue}
-                className="relative pl-4 text-[0.925rem] leading-7 text-slate-300 before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-rose-400/70"
+                className="relative pl-4 text-[0.925rem] leading-7 text-zinc-700 before:absolute before:left-0 before:top-[0.7em] before:h-1.5 before:w-1.5 before:rounded-full before:bg-rose-400"
               >
-                <MarkdownContent content={issue} />
+                <MarkdownContent content={issue} tone="light" />
               </li>
             ))}
           </ul>
@@ -278,14 +279,14 @@ function EvaluateView({ result }: { result: EvaluateResult | null }) {
 
       {result.missedEdgeCases.length > 0 && (
         <section>
-          <h3 className="mb-2 text-[0.95rem] font-semibold text-cyan-100/95">
+          <h3 className="mb-2 text-[0.95rem] font-semibold text-zinc-800">
             Пропущенные edge cases
           </h3>
           <ul className="list-none space-y-1.5">
             {result.missedEdgeCases.map((item) => (
               <li
                 key={item}
-                className="relative rounded-lg border-l-[3px] border-amber-400/60 bg-amber-400/5 py-1.5 pl-3 text-[0.9rem] leading-6 text-slate-200"
+                className="relative rounded-lg border-l-[3px] border-amber-400 bg-amber-50 py-1.5 pl-3 text-[0.9rem] leading-6 text-zinc-700"
               >
                 {item}
               </li>
@@ -298,15 +299,15 @@ function EvaluateView({ result }: { result: EvaluateResult | null }) {
 }
 
 function VerdictBadge({ verdict }: { verdict: InlineComment['verdict'] }) {
-  const colors: Record<InlineComment['verdict'], string> = {
-    OK: 'border-emerald-500/40 text-emerald-300',
-    'Лучше иначе': 'border-amber-500/40 text-amber-300',
-    Бесполезно: 'border-slate-500/40 text-slate-300',
-    Ошибка: 'border-rose-500/40 text-rose-300',
+  const variant: Record<InlineComment['verdict'], 'secondary' | 'outline' | 'destructive' | 'default'> = {
+    OK: 'secondary',
+    'Лучше иначе': 'outline',
+    Бесполезно: 'outline',
+    Ошибка: 'destructive',
   }
   return (
-    <span className={`rounded-full border px-2 py-0.5 text-xs ${colors[verdict]}`}>
+    <Badge variant={variant[verdict]} className="font-normal">
       {verdict}
-    </span>
+    </Badge>
   )
 }

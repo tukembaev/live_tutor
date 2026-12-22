@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { Button } from '@/components/ui/button'
 import type { HintLevel } from '../../types/task'
 
 type Props = {
@@ -87,10 +88,10 @@ export function ActionBar({
         </ActionButton>
       </div>
 
-      <div className="flex flex-wrap items-center gap-3 text-xs text-slate-400">
-        {loading && <span className="text-cyan-300">LLM думает…</span>}
+      <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+        {loading && <span className="text-zinc-900">LLM думает…</span>}
         {fromCache && !loading && (
-          <span className="text-amber-300">Ответ из кэша сессии</span>
+          <span className="text-amber-700">Ответ из кэша сессии</span>
         )}
         {!consoleEnabled && (
           <span>Консоль отключена для ts/react задач</span>
@@ -98,16 +99,16 @@ export function ActionBar({
       </div>
 
       {error && (
-        <div className="rounded-xl border border-rose-500/40 bg-rose-950/40 p-3 text-sm text-rose-200">
+        <div className="rounded-xl border border-rose-200 bg-rose-50 p-3 text-sm text-rose-800">
           {error}
         </div>
       )}
 
-      <div className="rounded-xl border border-slate-700 bg-slate-950 p-3">
-        <div className="mb-2 text-xs uppercase tracking-wide text-slate-400">
+      <div className="rounded-xl border border-zinc-200 bg-white p-3 shadow-sm">
+        <div className="mb-2 text-xs uppercase tracking-wide text-muted-foreground">
           Консоль
         </div>
-        <pre className="max-h-40 overflow-auto whitespace-pre-wrap font-mono text-xs text-slate-200">
+        <pre className="max-h-40 overflow-auto whitespace-pre-wrap font-mono text-xs text-zinc-700">
           {consoleOutput || 'Здесь появится вывод console.log после запуска.'}
         </pre>
       </div>
@@ -128,20 +129,16 @@ function ActionButton({
   title?: string
   tone?: 'default' | 'muted'
 }) {
-  const styles =
-    tone === 'muted'
-      ? 'border-slate-600 bg-slate-800 text-slate-200 hover:bg-slate-700'
-      : 'border-cyan-700/50 bg-cyan-950/60 text-cyan-100 hover:bg-cyan-900/70'
-
   return (
-    <button
+    <Button
       type="button"
       title={title}
       disabled={disabled}
       onClick={onClick}
-      className={`rounded-lg border px-3 py-1.5 text-sm transition disabled:cursor-not-allowed disabled:opacity-40 ${styles}`}
+      variant={tone === 'muted' ? 'ghost' : 'outline'}
+      size="sm"
     >
       {children}
-    </button>
+    </Button>
   )
 }

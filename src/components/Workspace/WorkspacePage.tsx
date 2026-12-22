@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
+import { Button } from '@/components/ui/button'
 import { getTaskById } from '../../data/taskLoader'
 import { useLlmActions } from '../../hooks/useLlmActions'
 import { useQuokka } from '../../hooks/useQuokka'
@@ -19,11 +20,17 @@ export function WorkspacePage() {
 
   if (!task) {
     return (
-      <div className="mx-auto max-w-3xl px-4 py-16 text-center">
-        <h1 className="text-2xl text-white">Задача не найдена</h1>
-        <Link to="/" className="mt-4 inline-block text-cyan-300 underline">
-          Вернуться в каталог
-        </Link>
+      <div className="mx-auto flex min-h-full max-w-3xl flex-col items-center justify-center bg-zinc-50 px-4 py-16 text-center text-zinc-950">
+        <h1 className="text-2xl font-semibold tracking-tight">Задача не найдена</h1>
+        <Button
+          variant="ghost"
+          size="sm"
+          className="mt-4"
+          nativeButton={false}
+          render={<Link to="/" />}
+        >
+          ← Вернуться в каталог
+        </Button>
       </div>
     )
   }
@@ -94,15 +101,23 @@ function WorkspaceInner({
   }
 
   return (
-    <div className="mx-auto flex h-[100dvh] max-w-[1600px] flex-col gap-3 px-3 py-3">
+    <div className="mx-auto flex h-[100dvh] max-w-[1600px] flex-col gap-3 bg-zinc-50 px-3 py-3 text-zinc-950">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <Link to="/" className="text-sm text-cyan-300 hover:underline">
+          <Button
+            variant="ghost"
+            size="sm"
+            className="-ml-2 h-auto px-2 py-1 text-muted-foreground"
+            nativeButton={false}
+            render={<Link to="/" />}
+          >
             ← Каталог
-          </Link>
-          <h1 className="text-xl font-semibold text-white">{task.title}</h1>
+          </Button>
+          <h1 className="font-heading text-xl font-semibold tracking-tight">
+            {task.title}
+          </h1>
         </div>
-        <div className="text-xs text-slate-400">
+        <div className="text-xs text-muted-foreground">
           {task.category} · {task.language} · {task.pattern}
         </div>
       </header>
